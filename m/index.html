@@ -223,13 +223,44 @@ html.mob .jwrap .journal .lbl{font-size:11px!important}
 html.mob .jwrap .jlabel{font-size:22px;padding:7px 9px}
 html.mob .jwrap .journal > span:last-child{font-size:13px!important}
 html.mob .drawer{padding-bottom:8px!important}
+
+/* mob-a11y: phone page is zoomed ~0.7, so 18px here shows as ~12.5px */
+html.mob .tray .book .lbl,html.mob .tray .wild .lbl,html.mob .tray .vhs .lbl{font-size:18px!important;line-height:1.12!important;letter-spacing:-.015em!important}
+html.mob .tray .book .ba,html.mob .tray .wild .wframe > span:last-child{font-size:18px!important}
+html.mob .tray .vmeta .a{font-size:19px!important}
+html.mob .rtag{font-size:18px!important;padding:7px 11px 6px!important}
+html.mob .dtray > *{zoom:.86!important}
+html.mob .dtray .ticket .lbl,html.mob .dtray .ticket .tr span{font-size:21px!important}
+html.mob .dtray .ticket > span:not(.lbl):not(.tw){font-size:21px!important}
+html.mob .dtray .ticket{height:auto!important;min-height:196px;gap:8px!important}
+html.mob .dtray .qcard .qt{font-size:21px!important;line-height:1.18!important}
+html.mob .dtray .qcard > span:last-child{font-size:20px!important;line-height:1.2!important}
+html.mob .dtray .qcard{height:auto!important}
+html.mob .jwrap .journal .lbl,html.mob .jwrap .journal > span:last-child{font-size:21px!important}
+html.mob .lid .ship .lbl,html.mob .lid .ship span{font-size:19px!important;line-height:1.2!important}
+html.mob .lid .ship{width:360px!important;left:130px!important}
+html.mob .lid .post{width:124px!important;height:124px!important;font-size:19px!important;left:auto!important;right:-34px!important;top:-96px!important;bottom:auto!important}
+html.mob .tray .book svg{width:66px!important;height:53px!important}
+html.mob .rtag{bottom:48px}
+html.mob .tray .item > .rtag{top:26px!important;right:-14px!important;left:auto!important;bottom:auto!important;transform:rotate(7deg)!important}
+html.mob .tray .wild .wframe > span:not(.wt):not(.widx){font-size:18px!important}
+html.mob .lid .post span{font-size:17px!important}
+html.mob .mfoot{font-size:19px!important}
+html.mob .fx .lbl{font-size:18px!important}
+html.mob .obj{zoom:1!important}
+html.mob .fx .book .lbl,html.mob .fx .book .ba,html.mob .fx .vhs .lbl{font-size:18px!important}
+html.mob .fx .ticket .lbl,html.mob .fx .ticket span{font-size:18px!important}
+html.mob .fx .journal span{font-size:18px!important}
+html.mob .fx .vmeta .a{font-size:18px!important}
+html.mob .fx .qcard > span:last-child{font-size:18px!important}
+html.mob .fx .wild .lbl,html.mob .fx .wild .wframe > span:last-child{font-size:18px!important}
 </style>
 <style>html,body{margin:0;height:100%;background:#F1EEE8;overflow:hidden}#app{position:absolute;left:0;top:0;height:900px;transform-origin:0 0}html.mob,html.mob body{height:auto;min-height:100%;overflow:auto;background:#F1EEE8}html.mob #app{position:relative;height:auto}</style>
 </head>
 <body>
 <div id="app"></div>
-<script src="data.js?v=1795980795"></script>
-<script src="app.js?v=1795980795"></script>
+<script src="data.js?v=1795981117"></script>
+<script src="app.js?v=1795981117"></script>
 <script>
 (function(){function fit(){var W=innerWidth,H=innerHeight,a=document.getElementById("app"),R=document.documentElement;if(W<700){R.classList.add("mob");a.style.transform="none";a.style.width="560px";a.style.top="0";a.style.zoom=W/560;R.style.setProperty("--mvh",(H*560/W)+"px");fitBox(W/560);return;}R.classList.remove("mob");a.style.zoom="";var s=Math.min(H/900,W/(W<H?800:1000),1.6);a.style.width=(W/s)+"px";a.style.top=Math.max(0,(H-900*s)/2)+"px";a.style.transform="scale("+s+")";}function fitBox(az){var R=document.documentElement;R.style.setProperty("--lwz",".963");requestAnimationFrame(function(){if(!document.querySelector(".scene.closed"))return;var vh=window.visualViewport?visualViewport.height:innerHeight,over=R.scrollHeight-vh;if(over>0){var h=(870*.963)*az,z=.963*Math.max(.5,(h-over-6)/h);R.style.setProperty("--lwz",z.toFixed(3));}});}addEventListener("resize",fit);fit();addEventListener("load",fit);setTimeout(fit,400);setTimeout(fit,1200);})();
 </script>
