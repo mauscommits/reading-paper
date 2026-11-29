@@ -210,17 +210,17 @@ html.mob .pd:has(.scene.closed) .ctl{margin:34px auto auto!important}
 
 /* mob-drawer-short */
 html.mob .dtray{padding:16px 12px 18px!important;row-gap:0!important}
-html.mob .dtray > *{zoom:.86}
-html.mob .dtray{row-gap:14px!important}
+html.mob .dtray > *{zoom:.72}
+html.mob .dtray{row-gap:8px!important;padding-top:12px!important;padding-bottom:14px!important}
 html.mob .dtray > :nth-child(3){transform:rotate(3deg) translateY(4px)!important}
-html.mob .drawer{padding-bottom:18px!important}
+html.mob .drawer{padding-bottom:8px!important}
 </style>
 <style>html,body{margin:0;height:100%;background:#F1EEE8;overflow:hidden}#app{position:absolute;left:0;top:0;height:900px;transform-origin:0 0}html.mob,html.mob body{height:auto;min-height:100%;overflow:auto;background:#F1EEE8}html.mob #app{position:relative;height:auto}</style>
 </head>
 <body>
 <div id="app"></div>
-<script src="data.js?v=1795980255"></script>
-<script src="app.js?v=1795980255"></script>
+<script src="data.js?v=1795980345"></script>
+<script src="app.js?v=1795980345"></script>
 <script>
 (function(){function fit(){var W=innerWidth,H=innerHeight,a=document.getElementById("app"),R=document.documentElement;if(W<700){R.classList.add("mob");a.style.transform="none";a.style.width="560px";a.style.top="0";a.style.zoom=W/560;R.style.setProperty("--mvh",(H*560/W)+"px");fitBox(W/560);return;}R.classList.remove("mob");a.style.zoom="";var s=Math.min(H/900,W/(W<H?800:1000),1.6);a.style.width=(W/s)+"px";a.style.top=Math.max(0,(H-900*s)/2)+"px";a.style.transform="scale("+s+")";}function fitBox(az){var R=document.documentElement;R.style.setProperty("--lwz",".963");requestAnimationFrame(function(){if(!document.querySelector(".scene.closed"))return;var vh=window.visualViewport?visualViewport.height:innerHeight,over=R.scrollHeight-vh;if(over>0){var h=(870*.963)*az,z=.963*Math.max(.5,(h-over-6)/h);R.style.setProperty("--lwz",z.toFixed(3));}});}addEventListener("resize",fit);fit();addEventListener("load",fit);setTimeout(fit,400);setTimeout(fit,1200);})();
 </script>
