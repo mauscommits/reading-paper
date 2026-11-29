@@ -191,13 +191,27 @@ html.mob .lid .star8{left:400px!important;top:430px!important}
 html.mob .lid .ship{left:170px!important;top:680px!important}
 html.mob .band{left:210px!important;top:335px!important;rotate:90deg}
 html.mob .cap{top:878px!important;font-size:24px!important}
+
+html.mob .pd{--lidh:clamp(620px, calc(var(--mvh, 1200px) - 340px), 860px)}
+html.mob .lw{height:calc(var(--lidh) + 70px)!important}
+html.mob .lid{height:var(--lidh)!important}
+html.mob .scene.closed{height:calc((var(--lidh) + 44px) * .963)!important}
+html.mob .cap{top:calc(var(--lidh) + 16px)!important}
+html.mob .lid .hw{top:calc(var(--lidh) - 362px)!important;font-size:56px!important}
+html.mob .lid .star8{top:calc(var(--lidh) - 400px)!important}
+html.mob .lid .ship{top:calc(var(--lidh) - 180px)!important}
+html.mob .band{top:calc(var(--lidh) - 525px)!important}
+html.mob .lid svg.emo[style*="top: 312px"]{top:196px!important}
+html.mob .lid .stk[style*="top: 250px"]{top:186px!important;left:350px!important}
+html.mob .lid .stk[style*="top: 236px"]{top:206px!important;left:30px!important}
+html.mob .pd:has(.scene.closed) .ctl{margin:34px auto auto!important}
 </style>
 <style>html,body{margin:0;height:100%;background:#F1EEE8;overflow:hidden}#app{position:absolute;left:0;top:0;height:900px;transform-origin:0 0}html.mob,html.mob body{height:auto;min-height:100%;overflow:auto;background:#F1EEE8}html.mob #app{position:relative;height:auto}</style>
 </head>
 <body>
 <div id="app"></div>
-<script src="data.js?v=1795978898"></script>
-<script src="app.js?v=1795978898"></script>
+<script src="data.js?v=1795979630"></script>
+<script src="app.js?v=1795979630"></script>
 <script>
 (function(){function fit(){var W=innerWidth,H=innerHeight,a=document.getElementById("app"),R=document.documentElement;if(W<700){R.classList.add("mob");a.style.transform="none";a.style.width="560px";a.style.top="0";a.style.zoom=W/560;R.style.setProperty("--mvh",(H*560/W)+"px");return;}R.classList.remove("mob");a.style.zoom="";var s=Math.min(H/900,W/(W<H?800:1000),1.6);a.style.width=(W/s)+"px";a.style.top=Math.max(0,(H-900*s)/2)+"px";a.style.transform="scale("+s+")";}addEventListener("resize",fit);fit();})();
 </script>
