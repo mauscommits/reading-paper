@@ -4358,7 +4358,7 @@ else {
   const reveal = (d, i, def, pt) => { confetti(pt.x, pt.y); say(d === 1 ? 'Happy birthday, Smiley! ✦' : 'Day ' + d + ' ✦'); setTimeout(() => show(i, def), 300); };
   window.FX = confetti; window.SHOW = show;
   const cols = innerWidth < innerHeight * 0.9 ? 4 : 8;
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  (document.fonts ? Promise.all([document.fonts.load("700 64px 'Cormorant Garamond'", '0123456789'), document.fonts.load("italic 600 32px 'Cormorant Garamond'", 'happy birthday'), document.fonts.load("italic 500 40px 'Playfair Display'"), document.fonts.ready]).catch(() => {}) : Promise.resolve()).then(() => {
     const sc = A3.adventScene($('c'), { wood, cols, items, fillers, isOpen: d => opened.includes(d), canOpen, onOpen: d => { if (!opened.includes(d)) { opened.push(d); save(); } }, onReveal: reveal, bottomGlow: PF, region: SIDE ? (w, h) => { const hb = document.querySelector('header').getBoundingClientRect(); return { l: hb.right + 40, r: w - 48, t: 48, b: h - 40 }; } : null, headerPx: () => document.querySelector('header').getBoundingClientRect().bottom, onReady: () => { $('ld').classList.add('off'); window.__ready = performance.now(); }, onGlows: g => { window.__glows = g; }, onLocked: d => say('Door ' + d + ' opens on ' + d + ' December ✦'), onInfo: show, onNote: showNote });
     window.SC = sc;
   });
