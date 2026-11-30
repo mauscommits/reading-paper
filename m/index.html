@@ -278,13 +278,20 @@ html.mob .pd:has(.st-opening) .ctl,html.mob .pd:has(.st-closing) .ctl{visibility
 html.mob .scene.st-open,html.mob .scene.st-opening,html.mob .scene.st-closing{margin-top:24px!important}
 @keyframes mFade{from{opacity:0}to{opacity:1}}
 @keyframes mFadeOut{from{opacity:1}to{opacity:0}}
+
+/* cast-shadow */
+.lid,.box{box-shadow:0 1px 0 rgba(0,0,0,.08),1px 2px 3px rgba(60,40,20,.18),34px -32px 3px -1px rgba(88,66,44,.2),62px -58px 10px -3px rgba(88,66,44,.2),84px -76px 30px -8px rgba(88,66,44,.14)!important}
+.drawer{filter:drop-shadow(26px 4px 10px rgba(92,70,48,.18))}
+html.mob,html.mob body{overflow-x:hidden}
+html.mob .lid,html.mob .box{box-shadow:0 1px 0 rgba(0,0,0,.08),1px 2px 3px rgba(60,40,20,.18),16px -16px 4px -2px rgba(92,70,48,.16),30px -30px 12px -4px rgba(92,70,48,.2),40px -38px 24px -8px rgba(92,70,48,.12)!important}
+html.mob .drawer{filter:drop-shadow(14px 3px 8px rgba(92,70,48,.18))}
 </style>
 <style>html,body{margin:0;height:100%;background:#F1EEE8;overflow:hidden}#app{position:absolute;left:0;top:0;height:900px;transform-origin:0 0}html.mob,html.mob body{height:auto;min-height:100%;overflow:auto;background:#F1EEE8}html.mob #app{position:relative;height:auto}</style>
 </head>
 <body>
 <div id="app"></div>
-<script src="data.js?v=1796040568"></script>
-<script src="app.js?v=1796040568"></script>
+<script src="data.js?v=1796040716"></script>
+<script src="app.js?v=1796040716"></script>
 <script>
 (function(){function fit(){var W=innerWidth,H=innerHeight,a=document.getElementById("app"),R=document.documentElement;if(W<700){R.classList.add("mob");a.style.transform="none";a.style.width="560px";a.style.top="0";a.style.zoom=W/560;R.style.setProperty("--mvh",(H*560/W)+"px");fitBox(W/560);return;}R.classList.remove("mob");a.style.zoom="";var s=Math.min(H/900,W/(W<H?800:1000),1.6);a.style.width=(W/s)+"px";a.style.top=Math.max(0,(H-900*s)/2)+"px";a.style.transform="scale("+s+")";}function fitBox(az){var R=document.documentElement;R.style.setProperty("--lwz",".963");requestAnimationFrame(function(){if(!document.querySelector(".scene.closed"))return;var vh=window.visualViewport?visualViewport.height:innerHeight,over=R.scrollHeight-vh;if(over>0){var h=(870*.963)*az,z=.963*Math.max(.5,(h-over-6)/h);R.style.setProperty("--lwz",z.toFixed(3));}});}addEventListener("resize",fit);fit();addEventListener("load",fit);setTimeout(fit,400);setTimeout(fit,1200);})();
 </script>
