@@ -4304,12 +4304,12 @@ three/build/three.module.js:
 const Q = new URLSearchParams(location.search); const SIDE = Q.get('layout') === 'side' && innerWidth >= 900; if (SIDE) document.body.classList.add('side'); const PF = true; if (PF && !SIDE) document.body.classList.add('pf'); const wood = ['pine', 'honey'].includes(Q.get('wood')) ? Q.get('wood') : 'walnut'; const PEEK = Q.has('peek');
 const GEN = !!window.ADVENT_GENERAL, ASSET = window.ADVENT_ASSET || '../advent-assets/';
 if (GEN) { document.title = 'Happy Winter Holidays! ✦'; const h = document.querySelector('header h1'); if (h) h.textContent = 'Happy Winter Holidays!'; }
-const KEY = GEN ? 'winter-advent-2026' : 'advent-a-0' + (PEEK ? '-peek' : ''); let opened = []; try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+const KEY = GEN ? 'winter-advent-2026-b' : 'advent-a-0' + (PEEK ? '-peek' : ''); let opened = []; try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} };
 const canOpen = d => true;
 const D = (day, kind, t, w, h, k, name, p, g, extra) => Object.assign({ day, kind, t, w, h, info: { k: 'Day ' + day + ' · ' + k, h: name, p, g } }, extra || {});
 const notes = GEN ? [
-  { from: 'ana', sign: '— from ana', to: 'Dear human,', body: 'Thank you for opening this little cabinet. Behind every door is a small guardian from somewhere in the world, each one carrying a wish for the year ahead. I hope your winter is gentle and your home is warm, and that the new year brings you good health, soft days and plenty of reasons to smile ♡' }
+  { from: 'ana', sign: '— from ana', to: 'To whoever opens this,', body: 'Thank you for opening this little cabinet. Behind every door is a small guardian from somewhere in the world, each one carrying a wish for the year ahead. I hope your winter is gentle and your home is warm, and that the new year brings you good health, soft days and plenty of reasons to smile ♡' }
 ] : [
 ];
 const days = [
