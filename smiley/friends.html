@@ -4351,7 +4351,7 @@ const fillers = [
   F('books', 'Iceland · Christmas Eve', 'Jólabókaflóð', 'The “Christmas book flood”: Icelanders give each other books on Christmas Eve and read them in bed with chocolate.', 'A new story to keep you company on the longest nights. May 2027 be full of books you can’t put down.')
 ];
 // Tripo models for open-shelf gifts (always visible, so they load with the page)
-const GIFT_MODELS = { christmasrose: ['rose', [0.774, 1, 0.805]] };
+const GIFT_MODELS = { christmasrose: ['rose', [0.774, 1, 0.805]], redthread: ['redthread', [2.102, 1, 2.174]], bell: ['bell', [0.845, 1, 0.683]] };
 fillers.forEach(f => { const m = GIFT_MODELS[f.t]; if (m) f.build = A3.glbItem('models/' + m[0] + '.glb?v=4', m[1]); });
 const $ = id => document.getElementById(id);
 if (!(window.A3 && A3.supported())) { document.body.innerHTML = '<p style="padding:120px 20px;text-align:center;font:600 22px Caveat,cursive;color:#E3C27A">This calendar needs 3D. Try opening it on another device ✦</p>'; }
