@@ -353,15 +353,42 @@ html.mob .rd .xbtn svg{width:16px;height:16px}
 .rd.comic .rpage h2{margin-top:44px}
 html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);padding-right:clamp(10px,2.5vw,40px)}
 .rd.comic .rpage>h1,.rd.comic .rpage>.ra,.rd.comic .rpage>.rw,.rd.comic .rpage>.rmeta,.rd.comic .rpage>.rk,.rd.comic .rpage h2,.rd.comic .rpage p{margin-left:clamp(0px,2vw,24px);margin-right:clamp(0px,2vw,24px)}
+
+.j6{background:#EFE8DA;color:#171615;padding:26px 18px 16px 30px;gap:8px;background-image:linear-gradient(90deg,rgba(0,0,0,.12) 0,rgba(255,255,255,0) 12px),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px);box-shadow:2px 2px 0 #FBF8F1,3px 3px 0 #E2D9C6,10px 14px 18px -8px rgba(30,15,5,.45);overflow:visible}
+.j6::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(0,0,0,.08);box-shadow:1px 0 0 rgba(255,255,255,.6)}
+.jemb{font:700 24px/1.02 'Inter Tight',sans-serif;letter-spacing:-.01em;color:#DDD3C0;text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(0,0,0,.18);max-width:7ch}
+.jemb2{font:500 9px/1 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#CFC3AD;text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(0,0,0,.15)}
+.jrib{position:absolute;left:128px;bottom:-30px;width:9px;height:38px;background:#C8102E;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:-1}
+.wband{overflow:hidden}
+.obi{position:absolute;left:0;right:0;bottom:40px;height:104px;box-sizing:border-box;padding:13px 16px 0 26px;display:flex;flex-direction:column;gap:6px;color:#171615;box-shadow:0 -2px 6px rgba(23,22,21,.2)}
+.ob1{font:700 17px/1.15 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.ob2{font:500 11px/1 Inter,sans-serif;opacity:.85}
+.dtray.noq{grid-template-columns:auto minmax(0,1fr)}
+.bxtabs{justify-self:start;display:inline-grid;grid-auto-flow:column;gap:3px;padding:3px;border-radius:999px;background:#E1DBCF}
+.bxt{height:38px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#171615;font:600 14px/1 'Inter Tight',sans-serif;letter-spacing:-.02em;cursor:pointer}
+.bxt.on{background:#171615;color:#F7F4EE}
+.bxt:focus-visible{outline:2px solid #C8102E;outline-offset:2px}
+html.mob .bxt{height:60px;min-width:60px;padding:0 18px;font-size:19px!important}
+html.mob .bxn{display:none}
+html.mob .tray .item > .rtag.rtb{top:auto!important;bottom:150px!important;right:-12px!important;left:auto!important;transform:rotate(4deg)!important}
+html.mob .dtray.noq > :nth-child(1){grid-column:1!important;grid-row:1!important}
+html.mob .dtray.noq > :nth-child(2){grid-column:2!important;grid-row:1!important;zoom:1!important;transform:rotate(2deg)!important;align-self:center!important}
+html.mob .bxtabs{padding:4px;gap:4px}
+html.mob .tray .wband .obi .ob1{font-size:20px!important}
+html.mob .tray .wband .obi .ob2{font-size:15px!important}
+html.mob .jwrap .journal.j6{padding:34px 22px 18px 36px}
+html.mob .jwrap .j6 .jemb{font-size:32px!important}
+html.mob .jwrap .j6 .jemb2{font-size:12px!important}
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
   <svg class="grain" aria-hidden="true"><filter id="gD"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .2 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gD)"></rect></svg>
 
   <header style="position: absolute; top: 0; left: 0; right: 0; height: 84px; padding: 0 32px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; z-index: 10">
-    <span style="justify-self: start; font: 500 15px/1.3 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: #171615">{{T.edition}}</span>
+    <sc-if value="{{noTabs}}"><span style="justify-self: start; font: 500 15px/1.3 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: #171615">{{T.edition}}</span></sc-if>
+    <sc-if value="{{hasTabs}}"><div class="bxtabs" role="group" aria-label="{{T.yourBoxes}}"><sc-for list="{{boxTabs}}" as="bt"><button class="{{bt.cls}}" onclick="{{bt.pick}}" aria-pressed="{{bt.on}}">{{bt.label}}<sc-if value="{{bt.isNew}}"><span class="bxn">{{bt.newTxt}}</span></sc-if></button></sc-for></div></sc-if>
     <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
-      <span style="font: 700 24px/1 'Inter Tight', sans-serif; letter-spacing: -0.05em">The Reading Paper</span>
+      <span style="font: 700 24px/1 'Inter Tight', sans-serif; letter-spacing: -0.05em">The Bookbox</span>
     </div>
     <span style="justify-self: end; font: 500 15px/1.3 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: #171615">{{deliveredDay}}</span>
   </header>
@@ -369,18 +396,18 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
 
   <div class="scene {{sceneCls}}" ref="{{setScene}}" style="transform: {{sceneBase}}; filter: {{sceneFilter}}">
     <div class="drawer kraft" ref="{{setDrawer}}">
-      <div class="dtray">
+      <div class="{{dtrayCls}}">
         <button class="item" onclick="{{openFilm}}" aria-label="{{T.filmTip}}: {{film.title}}" style="transform: translateY(16px) rotate(-3deg)">
           <span class="tip lbl">{{T.filmTip}}</span>
           <div class="ticket"><span class="lbl" style="font-size: 8.5px; color: #5E5A53">Film · {{film.genre}}</span><span class="tw" style="font-size: {{film.ts}}px">{{film.title}}</span><span style="font: 500 12px/1.3 Inter, sans-serif; color: #5E5A53">{{film.by}}, {{film.year}}</span><div class="tr" style="margin-top: auto"><span>{{T.runtime}}</span><span>{{film.runtime}}</span></div><div class="tr"><span>{{T.admit}}</span><span>{{T.one}}</span></div></div>
         </button>
-        <button class="item" onclick="{{openQuote}}" aria-label="{{T.quoteTip}}" style="transform: translateY(12px) rotate(-2deg)">
+        <sc-if value="{{hasQuote}}"><button class="item" onclick="{{openQuote}}" aria-label="{{T.quoteTip}}" style="transform: translateY(12px) rotate(-2deg)">
           <span class="tip lbl">{{T.weekend}}</span>
           <div class="qcard"><span class="qt" style="font-size: {{quote.qs}}px">“{{quote.text}}”</span><span style="font: 500 11px/1.3 Inter, sans-serif">{{quote.who}}<br>{{T.from}} {{quote.src}}</span></div>
-        </button>
+        </button></sc-if>
         <button class="item" onclick="{{openJournal}}" aria-label="{{T.journalAria}}" style="justify-self: end; transform: translateY(-20px) rotate(3deg)">
           <span class="tip lbl">{{T.journalTip}}</span>
-          <div class="jwrap"><div class="journal"><span class="jband" aria-hidden="true"></span><span class="lbl" style="font-size: 9px; opacity: .8">The Reading Paper</span><span class="jlabel">{{T.myJournal}}</span><span style="margin-top: auto; font: 500 11px/1.3 Inter, sans-serif; opacity: .85">{{T.journalSub}}</span></div></div>
+          <div class="jwrap"><div class="journal j6"><span class="jemb">{{T.myJournal}}</span><span class="jemb2">The Bookbox</span><span class="jrib" aria-hidden="true"></span></div></div>
         </button>
       </div>
       <sc-if value="{{fbOn}}">
@@ -394,9 +421,9 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
         <sc-for list="{{books}}" as="b">
           <button class="item" onclick="{{b.open}}" aria-label="{{b.title}}" style="margin-right: {{b.mr}}px; transform: rotate({{b.rot}}deg)">
             <span class="tip lbl">{{T.pick}} {{b.k}} · {{b.format}}</span>
-            <sc-if value="{{b.isVideo}}"><div class="vhs" style="--c: {{b.bg}}; --f: {{b.fg}}"><div class="vlab"><span class="lbl" style="font-size: 10px; opacity: .75">The Reading Paper · {{T.no}}</span><span class="vt" style="font-size: {{b.vts}}px">{{b.title}}</span><div class="vmeta"><span class="a">{{b.author}}</span><span class="lbl" style="font-size: 10.5px; opacity: .8">{{b.format}} · {{b.time}}</span></div></div><div class="vwin"><span class="pbtn" aria-hidden="true"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M1.5 1 L11 7 L1.5 13 Z" fill="#171615"></path></svg></span></div><sc-if value="{{b.vtag}}"><span class="rtag lbl" style="bottom: 154px; left: 14px">{{b.vtag}}</span></sc-if></div></sc-if>
+            <sc-if value="{{b.isVideo}}"><div class="vhs" style="--c: {{b.bg}}; --f: {{b.fg}}"><div class="vlab"><span class="lbl" style="font-size: 10px; opacity: .75">The Bookbox · {{T.no}}</span><span class="vt" style="font-size: {{b.vts}}px">{{b.title}}</span><div class="vmeta"><span class="a">{{b.author}}</span><span class="lbl" style="font-size: 10.5px; opacity: .8">{{b.format}} · {{b.time}}</span></div></div><div class="vwin"><span class="pbtn" aria-hidden="true"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M1.5 1 L11 7 L1.5 13 Z" fill="#171615"></path></svg></span></div><sc-if value="{{b.vtag}}"><span class="rtag lbl" style="bottom: 154px; left: 14px">{{b.vtag}}</span></sc-if></div></sc-if>
             <sc-if value="{{b.isBook}}"><div class="book" style="background-color: {{b.bg}}; color: {{b.fg}}">
-              <span class="lbl" style="font-size: 10px; opacity: .85">The Reading Paper · {{T.no}}</span>
+              <span class="lbl" style="font-size: 10px; opacity: .85">The Bookbox · {{T.no}}</span>
               <span class="bt" style="font-size: {{b.ts}}px">{{b.title}}</span>
               <span class="ba">{{b.author}}</span>
               <div style="flex: 1; display: flex; align-items: center; justify-content: center"><div class="shape {{b.shape}}" style="background: {{b.fg}}; color: {{b.fg}}"></div></div>
@@ -421,8 +448,16 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
             </div>
           </div>
           </sc-if>
+          <sc-if value="{{wild.tagBand}}"><span class="rtag lbl rtb" style="bottom: 150px; left: auto; right: -10px; transform: rotate(4deg)">{{wild.tag}}</span></sc-if>
+          <sc-if value="{{wild.isBand}}"><div class="book wband" style="background-color: {{wild.bg}}; color: {{wild.fg}}">
+              <span class="lbl" style="font-size: 10px; opacity: .85">{{wild.topLine}}</span>
+              <span class="bt" style="font-size: {{wild.bts}}px">{{wild.title}}</span>
+              <span class="ba">{{wild.author}}</span>
+              <div style="flex: 1; display: flex; align-items: center; justify-content: center"><div class="shape {{wild.shape}}" style="background: {{wild.fg}}; color: {{wild.fg}}"></div></div>
+              <span class="obi" style="background: {{wild.band}}"><span class="ob1">{{wild.bandGenres}}</span><span class="ob2">{{wild.bandTime}}</span></span>
+            </div></sc-if>
           <sc-if value="{{wild.asBook}}"><div class="book" style="background-color: {{wild.bg}}; color: {{wild.fg}}">
-              <span class="lbl" style="font-size: 10px; opacity: .85">The Reading Paper · {{T.no}}</span>
+              <span class="lbl" style="font-size: 10px; opacity: .85">The Bookbox · {{T.no}}</span>
               <span class="bt" style="font-size: {{wild.bts}}px">{{wild.title}}</span>
               <span class="ba">{{wild.author}}</span>
               <sc-if value="{{wild.icon}}"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg width="96" height="77" viewBox="0 0 100 80" aria-hidden="true"><path d="M10 62 Q20 22 5 9 Q34 20 38 46 Q46 12 50 4 Q54 12 62 46 Q66 20 95 9 Q80 22 90 62 Z" fill="#C8102E"></path><path d="M38 46 Q46 12 50 4 Q54 12 62 46 Z" fill="#171615"></path><rect x="8" y="60" width="84" height="13" rx="3" fill="#171615"></rect><circle cx="5" cy="9" r="5.5" fill="#E3B23C"></circle><circle cx="50" cy="4" r="5.5" fill="#E3B23C"></circle><circle cx="95" cy="9" r="5.5" fill="#E3B23C"></circle><circle cx="30" cy="66.5" r="2.5" fill="#E3B23C"></circle><circle cx="50" cy="66.5" r="2.5" fill="#E3B23C"></circle><circle cx="70" cy="66.5" r="2.5" fill="#E3B23C"></circle></svg><span class="lbl" style="font-size: 10px; padding: 4px 8px 3px; border-radius: 999px; background: #C8102E; color: #F7F4EE">{{T.wildcard}}</span></div></sc-if><sc-if value="{{wild.noIcon}}"><div style="flex: 1"></div></sc-if>
@@ -468,7 +503,7 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
     <sc-if value="{{peekClosed}}"><button class="peek" onclick="{{openPeek}}">{{T.peek}}</button></sc-if>
     <sc-if value="{{peekOpen}}"><div class="shelves" role="group" aria-label="{{T.otherShelves}}"><sc-for list="{{shelfBtns}}" as="s"><button class="btng sh {{s.cls}}" onclick="{{s.pick}}" aria-pressed="{{s.on}}">{{s.name}}</button></sc-for><button class="peek" onclick="{{backHome}}" style="padding: 0 12px">{{T.back}}</button></div></sc-if>
   </div>
-  <footer class="mfoot">© 2026 The Reading Paper</footer>
+  <footer class="mfoot">© 2026 The Bookbox</footer>
 
 
   <sc-if value="{{hasFocus}}">
@@ -477,11 +512,11 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
       <button class="xbtn" onclick="{{unfocus}}" aria-label="{{T.closeX}}" title="{{T.closeX}}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></button>
       <div class="obj" ref="{{setObj}}">
         <sc-if value="{{f.isVideo}}">
-          <div style="zoom: 1.3"><div class="vhs" style="--c: {{f.bg}}; --f: {{f.fg}}"><div class="vlab"><span class="lbl" style="font-size: 10px; opacity: .75">The Reading Paper · {{T.no}}</span><span class="vt" style="font-size: {{f.vts}}px">{{f.title}}</span><div class="vmeta"><span class="a">{{f.author}}</span><span class="lbl" style="font-size: 10.5px; opacity: .8">{{f.format}} · {{f.time}}</span></div></div><div class="vwin"><span class="pbtn" aria-hidden="true"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M1.5 1 L11 7 L1.5 13 Z" fill="#171615"></path></svg></span></div></div></div>
+          <div style="zoom: 1.3"><div class="vhs" style="--c: {{f.bg}}; --f: {{f.fg}}"><div class="vlab"><span class="lbl" style="font-size: 10px; opacity: .75">The Bookbox · {{T.no}}</span><span class="vt" style="font-size: {{f.vts}}px">{{f.title}}</span><div class="vmeta"><span class="a">{{f.author}}</span><span class="lbl" style="font-size: 10.5px; opacity: .8">{{f.format}} · {{f.time}}</span></div></div><div class="vwin"><span class="pbtn" aria-hidden="true"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M1.5 1 L11 7 L1.5 13 Z" fill="#171615"></path></svg></span></div></div></div>
         </sc-if>
         <sc-if value="{{f.isBookCover}}">
           <div class="book" style="width: 300px; height: 446px; padding: 28px 26px 26px 36px; background-color: {{f.bg}}; color: {{f.fg}}">
-            <span class="lbl" style="font-size: 11px; opacity: .85">The Reading Paper · {{T.no}}</span>
+            <span class="lbl" style="font-size: 11px; opacity: .85">The Bookbox · {{T.no}}</span>
             <span class="bt" style="font-size: {{f.fts}}px; margin-top: 22px">{{f.title}}</span>
             <span class="ba" style="font-size: 14px; margin-top: 10px">{{f.author}}</span>
             <div style="flex: 1; display: flex; align-items: center; justify-content: center"><div class="shape {{f.shape}}" style="background: {{f.fg}}; color: {{f.fg}}"></div></div>
@@ -500,9 +535,18 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
             </div>
           </div>
         </sc-if>
+        <sc-if value="{{f.isWildBand}}">
+          <div class="book wband" style="width: 300px; height: 446px; padding: 28px 26px 26px 36px; background-color: {{wild.bg}}; color: {{wild.fg}}">
+            <span class="lbl" style="font-size: 11px; opacity: .85">{{wild.topLine}}</span>
+            <span class="bt" style="font-size: {{wild.fbts}}px; margin-top: 22px">{{wild.title}}</span>
+            <span class="ba" style="font-size: 14px; margin-top: 10px">{{wild.author}}</span>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center"><div class="shape {{wild.shape}}" style="background: {{wild.fg}}; color: {{wild.fg}}"></div></div>
+            <span class="obi" style="background: {{wild.band}}; height: 128px; bottom: 52px; padding: 18px 22px 0 36px"><span class="ob1" style="font-size: 21px">{{wild.bandGenres}}</span><span class="ob2" style="font-size: 13px">{{wild.bandTime}}</span></span>
+          </div>
+        </sc-if>
         <sc-if value="{{f.isWildCover}}">
           <div class="book" style="width: 300px; height: 446px; padding: 28px 26px 26px 36px; background-color: {{wild.bg}}; color: {{wild.fg}}">
-            <span class="lbl" style="font-size: 11px; opacity: .85">The Reading Paper · {{T.no}}</span>
+            <span class="lbl" style="font-size: 11px; opacity: .85">The Bookbox · {{T.no}}</span>
             <span class="bt" style="font-size: {{wild.fbts}}px; margin-top: 22px">{{wild.title}}</span>
             <span class="ba" style="font-size: 14px; margin-top: 10px">{{wild.author}}</span>
             <sc-if value="{{wild.icon}}"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px"><svg width="124" height="99" viewBox="0 0 100 80" aria-hidden="true"><path d="M10 62 Q20 22 5 9 Q34 20 38 46 Q46 12 50 4 Q54 12 62 46 Q66 20 95 9 Q80 22 90 62 Z" fill="#C8102E"></path><path d="M38 46 Q46 12 50 4 Q54 12 62 46 Z" fill="#171615"></path><rect x="8" y="60" width="84" height="13" rx="3" fill="#171615"></rect><circle cx="5" cy="9" r="5.5" fill="#E3B23C"></circle><circle cx="50" cy="4" r="5.5" fill="#E3B23C"></circle><circle cx="95" cy="9" r="5.5" fill="#E3B23C"></circle><circle cx="30" cy="66.5" r="2.5" fill="#E3B23C"></circle><circle cx="50" cy="66.5" r="2.5" fill="#E3B23C"></circle><circle cx="70" cy="66.5" r="2.5" fill="#E3B23C"></circle></svg><span class="lbl" style="font-size: 11px; padding: 5px 10px 4px; border-radius: 999px; background: #C8102E; color: #F7F4EE">{{T.wildcard}}</span></div></sc-if><sc-if value="{{wild.noIcon}}"><div style="flex: 1"></div></sc-if>
@@ -514,10 +558,10 @@ html.mob .rd.comic .rpage,.rd.comic .rpage{padding-left:clamp(10px,2.5vw,40px);p
           <div class="ticket" style="max-width: none; width: 330px; height: 330px; padding: 22px; color: #171615"><span class="lbl" style="color: #5E5A53">Film · {{film.genre}}</span><span class="tw" style="font-size: {{film.fts}}px">{{film.title}}</span><span style="font: 500 15px/1.3 Inter, sans-serif; color: #5E5A53">{{film.by}}, {{film.year}}</span><div class="tr" style="margin-top: auto; font-size: 11px"><span>{{T.runtime}}</span><span>{{film.runtime}}</span></div><div class="tr" style="font-size: 11px"><span>{{T.admit}}</span><span>{{T.one}}</span></div></div>
         </sc-if>
         <sc-if value="{{f.isJournal}}">
-          <div class="journal" style="width: 300px; height: 424px; padding: 30px 28px 28px 40px; gap: 14px"><span class="jband" aria-hidden="true" style="right: 40px; width: 8px"></span><span class="lbl" style="opacity: .8">The Reading Paper</span><span class="jlabel" style="font-size: 30px; padding: 8px 12px">{{T.myJournal}}</span><span style="margin-top: auto; font: 500 14px/1.3 Inter, sans-serif; opacity: .85">{{T.journalSub}}</span></div>
+          <div class="journal j6" style="width: 300px; height: 424px; padding: 40px 30px 30px 44px"><span class="jemb" style="font-size: 40px">{{T.myJournal}}</span><span class="jemb2" style="font-size: 12px">The Bookbox</span><span class="jrib" aria-hidden="true" style="left: 190px; width: 12px; height: 44px; bottom: -36px"></span></div>
         </sc-if>
         <sc-if value="{{f.isFb}}">
-          <div class="pcard"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="lbl" style="color: #5E5A53">The Reading Paper · {{T.no}}</span><span class="stamp"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8h22v12H2zM1 4h24v4H1z" fill="none" stroke="#171615" stroke-width="1.6"></path></svg></span></div><span style="font: 700 44px/1 Caveat, cursive">{{FB.card}}</span><span class="lines"></span><span style="align-self: flex-end; font: 600 24px/1 Caveat, cursive; color: #C8102E">{{FB.sign}}</span><sc-if value="{{fbJust}}"><span class="rcv">{{FB.rcv}}<span style="font: 500 12px/1.2 Inter, sans-serif; letter-spacing: 0">{{FB.rcvSub}}</span></span></sc-if></div>
+          <div class="pcard"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="lbl" style="color: #5E5A53">The Bookbox · {{T.no}}</span><span class="stamp"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8h22v12H2zM1 4h24v4H1z" fill="none" stroke="#171615" stroke-width="1.6"></path></svg></span></div><span style="font: 700 44px/1 Caveat, cursive">{{FB.card}}</span><span class="lines"></span><span style="align-self: flex-end; font: 600 24px/1 Caveat, cursive; color: #C8102E">{{FB.sign}}</span><sc-if value="{{fbJust}}"><span class="rcv">{{FB.rcv}}<span style="font: 500 12px/1.2 Inter, sans-serif; letter-spacing: 0">{{FB.rcvSub}}</span></span></sc-if></div>
         </sc-if>
         <sc-if value="{{f.isQuote}}">
           <div class="qcard" style="max-width: none; width: 340px; height: 380px; padding: 28px; color: #171615"><span class="qt" style="font-size: {{quote.fqs}}px">“{{quote.text}}”</span><span style="font: 500 14px/1.3 Inter, sans-serif">{{quote.who}}<br>{{quote.src}} ({{quote.year}})</span></div>
@@ -638,6 +682,7 @@ class Component extends DCLogic {
           stage: "closed",
           focus: null,
           peek: null,
+          boxSel: d && d.boxes ? d.boxes.length - 1 : 0,
           peekOpen: !1,
           rates: r.rates || {},
           wants: r.wants || {},
@@ -784,9 +829,38 @@ class Component extends DCLogic {
           }));
       }
       curBox() {
-        return this.state.peek != null
-          ? this.RP.shelves[this.state.peek]
-          : this.own || this.RP.shelves[0];
+        if (this.state.peek != null) return this.RP.shelves[this.state.peek];
+        let o = this.own;
+        if (!o) return this.RP.shelves[0];
+        let bs = o.boxes || [],
+          k = Math.min(this.state.boxSel || 0, Math.max(bs.length - 1, 0)),
+          b = bs[k];
+        return b ? Object.assign({}, o, { quote: null, wildAsBook: !1, wildRibbon: "" }, b, { no: k + 1, isPast: k < bs.length - 1 }) : o;
+      }
+      compColour(hex) {
+        let v = parseInt(hex.slice(1), 16),
+          r = ((v >> 16) & 255) / 255,
+          g = ((v >> 8) & 255) / 255,
+          b = (v & 255) / 255,
+          mx = Math.max(r, g, b),
+          mn = Math.min(r, g, b),
+          h = 0,
+          dd = mx - mn;
+        dd &&
+          (h =
+            mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4);
+        h = (h * 60 + 180 + 360) % 360;
+        return "hsl(" + Math.round(h) + " 62% 62%)";
+      }
+      boxT() {
+        let b = this.curBox(),
+          no = (this.lang === "ro" ? "Nr. " : "No. ") + (b.no || 1);
+        return Object.assign({}, this.T, { no: no, edition: no });
+      }
+      pickBox(k) {
+        k !== this.state.boxSel &&
+          (this.track("box_switch", "No. " + (k + 1)),
+          this.setState({ boxSel: k, focus: null }, () => window.__rpFit && window.__rpFit(!0)));
       }
       paperSnow() {
         if (!this.reduced())
@@ -1530,7 +1604,7 @@ class Component extends DCLogic {
         });
       }
       openReader(a, l) {
-        let n = this.T,
+        let n = this.boxT(),
           d = this.lang,
           r = this.curBox();
         this.track("read_open", a);
@@ -1576,7 +1650,7 @@ class Component extends DCLogic {
           c.appendChild(m));
         let T = i("div", "rbar"),
           B = i("div", "rbt");
-        (B.appendChild(i("span", "lbl", "The Reading Paper \xB7 " + n.no)),
+        (B.appendChild(i("span", "lbl", "The Bookbox \xB7 " + n.no)),
           B.appendChild(i("b", "", l.title + " \u2014 " + l.author)),
           T.appendChild(B));
         let b = i("span", "rpct", "0% " + n.readPct);
@@ -2293,7 +2367,7 @@ class Component extends DCLogic {
       }
       renderVals() {
         let a = this.state,
-          l = this.T,
+          l = this.boxT(),
           n = this.lang,
           d = this.RP,
           r = d.items,
@@ -2334,10 +2408,17 @@ class Component extends DCLogic {
             noIcon: !!i.wildRibbon,
             tag: (this.progOf(i.wild, y) || {}).tag || l.readHere,
             readable: !!(y.text || y.ws),
-            asBook: !!i.wildAsBook,
-            isCard: !i.wildAsBook,
-            tagCard: !!(y.text || y.ws) && !i.wildAsBook,
-            tagBook: !!(y.text || y.ws) && !!i.wildAsBook,
+            asBook: !!i.wildAsBook && !i.wildBand,
+            isCard: !i.wildAsBook && !i.wildBand,
+            isBand: !!i.wildBand,
+            tagCard: !!(y.text || y.ws) && !i.wildAsBook && !i.wildBand,
+            tagBook: !!(y.text || y.ws) && !!i.wildAsBook && !i.wildBand,
+            tagBand: !!(y.text || y.ws) && !!i.wildBand,
+            topLine: l.no + " \xB7 " + l.wildcard,
+            band: y.band || this.compColour(y.bg || "#2D4FA0"),
+            bandGenres: c(y.bandGenres) || c(y.fmt),
+            bandTime: y.time,
+            shape: y.shape || "c",
             bg: y.bg || "#2D4FA0",
             fg: y.fg || "#F3E6D0",
             bts: i.wildRibbon
@@ -2362,12 +2443,12 @@ class Component extends DCLogic {
             ts: f(_.title, 30, 24, 20),
             fts: f(_.title, 64, 44, 34),
           },
-          b = c(h.text),
+          b = h ? c(h.text) : "",
           w = {
             text: b,
-            who: h.who,
-            src: h.src,
-            year: h.year,
+            who: h ? h.who : "",
+            src: h ? h.src : "",
+            year: h ? h.year : "",
             qs: b.length > 80 || b.length > 55 ? 15 : 17,
             fqs: b.length > 80 ? 24 : b.length > 55 ? 28 : 34,
           },
@@ -2564,8 +2645,9 @@ class Component extends DCLogic {
               ? (P = Object.assign(
                   {
                     isWildBook: !0,
-                    isWildCard: !i.wildAsBook,
-                    isWildCover: !!i.wildAsBook,
+                    isWildCard: !i.wildAsBook && !i.wildBand,
+                    isWildCover: !!i.wildAsBook && !i.wildBand,
+                    isWildBand: !!i.wildBand,
                     rateable: !0,
                     kicker: l.kWild,
                     title: y.title,
@@ -2682,7 +2764,7 @@ class Component extends DCLogic {
           },
           Y = O.ins.map((u, g) => tt("in" + g, u, !1)),
           K = O.outs.map((u, g) => tt("out" + g, u, !1)),
-          W = [...i.picks, i.wild, i.film, i.quote, "_box"].map((u) =>
+          W = [...i.picks, i.wild, i.film, i.quote, "_box"].filter(Boolean).map((u) =>
             tt(
               "it:" + u,
               u === "_box"
@@ -2763,7 +2845,7 @@ class Component extends DCLogic {
             [i.wild, "wild"],
             [i.film, "film"],
             [i.quote, "quote"],
-          ].map(([u, g]) => {
+          ].filter(([u]) => u && r[u]).map(([u, g]) => {
             let z = r[u],
               H = a.rates[u];
             return {
@@ -2934,7 +3016,24 @@ class Component extends DCLogic {
           history: ut,
           genres: gt,
           genreLine: gt.join(" \xB7 "),
-          deliveredDay: (() => {
+          boxTabs: (() => {
+            let o = this.own;
+            if (!o || o.private || a.peek != null || !o.boxes || o.boxes.length < 2) return [];
+            let last = o.boxes.length - 1;
+            return o.boxes.map((u, g) => ({
+              label: (n === "ro" ? "Nr. " : "No. ") + (g + 1),
+              isNew: g === last,
+              newTxt: n === "ro" ? " · nouă" : " · new",
+              on: String(g === (a.boxSel || 0)),
+              cls: g === (a.boxSel || 0) ? "bxt on" : "bxt",
+              pick: () => this.pickBox(g),
+            }));
+          })(),
+          hasTabs: !!(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
+          noTabs: !(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
+          hasQuote: !!h,
+          dtrayCls: h ? "dtray" : "dtray noq",
+          deliveredDay: i.isPast && i.date ? l.deliveredOn.replace("{d}", c(i.date)) : (() => {
             let u;
             try {
               u = new Intl.DateTimeFormat(n === "ro" ? "ro-RO" : "en-GB", {
