@@ -433,6 +433,9 @@ html.mob .dtray.noq > :nth-child(2),html.mob .dtray > :nth-child(3){zoom:.86!imp
 html.mob .drawer{padding-bottom:16px!important}
 html.mob .bxnav{margin-top:34px!important}
 html.mob .ctl{margin-top:26px!important;margin-bottom:56px!important}
+
+/* no yellow pill tags on covers */
+.tray .rtag{display:none!important}
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
@@ -3091,15 +3094,15 @@ class Component extends DCLogic {
           })(),
           hasTabs: !!(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
           noTabs: !(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
-          hasQuote: !!h,
+          hasQuote: !!h && !document.documentElement.classList.contains("mob"),
           showNav: !!(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1) && a.stage === "open",
           noPrev: !((a.boxSel || 0) > 0),
           noNext: !(this.own && this.own.boxes && (a.boxSel || 0) < this.own.boxes.length - 1),
           prevBox: () => (a.boxSel || 0) > 0 && this.pickBox((a.boxSel || 0) - 1),
           nextBox: () => this.own && this.own.boxes && (a.boxSel || 0) < this.own.boxes.length - 1 && this.pickBox((a.boxSel || 0) + 1),
-          drawerCls: h ? "drawer kraft" : "drawer kraft noq",
+          drawerCls: h && !document.documentElement.classList.contains("mob") ? "drawer kraft" : "drawer kraft noq",
           envCls: /[?&]env=cream\b/.test(location.search) ? "" : "red",
-          dtrayCls: h ? "dtray" : "dtray noq",
+          dtrayCls: h && !document.documentElement.classList.contains("mob") ? "dtray" : "dtray noq",
           deliveredDay: i.isPast && i.date ? l.deliveredOn.replace("{d}", c(i.date)) : (() => {
             let u;
             try {
