@@ -2152,15 +2152,15 @@ items.powers = Object.assign({}, items.powers, { bandGenres: { en: "Science · F
 
 // Each tester's boxes, oldest first. Box No. 1 is the original top-level picks.
 const BOX2 = {
-  k7r2m: { picks: ["machinestops", "doorwall", "pegana"], wild: "lookingglass", film: "arrival" },
-  p4w9x: { picks: ["machinestops", "ironclads", "dynamos"], wild: "threemen", film: "exmachina" },
-  h3n8q: { picks: ["franklin", "ironclads", "nowhere"], wild: "verne", film: "generalmagic" },
-  z6c1v: { picks: ["bluecross", "telltale", "shortness"], wild: "northanger", film: "zodiac" },
-  m2t5j: { picks: ["lightprincess", "goldenkey", "onlove"], wild: "secretgarden", film: "eternal" },
-  b9f4d: { picks: ["whatisart", "beagle", "nowhere"], wild: "booktea", film: "myarchitect" },
-  e5g7s: { picks: ["liberty", "meditations2", "untolast"], wild: "candide", film: "livesofothers" },
-  r8u3y: { picks: ["franklin", "valdemar", "efapkon"], wild: "treasure", film: "socialnetwork" },
-  a1x6w: { picks: ["joyhides", "boyd", "whylaugh"], wild: "powers", film: "schoolofrock" },
+  k7r2m: { picks: ["machinestops", "doorwall", "pegana"], wild: "lookingglass", film: "arrival", colour: "#5B4A8A", colourIn: "#4B3D71", hand: "#F7F4EE" },
+  p4w9x: { picks: ["machinestops", "ironclads", "dynamos"], wild: "threemen", film: "exmachina", colour: "#2F6F73", colourIn: "#275B5E", hand: "#F7F4EE" },
+  h3n8q: { picks: ["franklin", "ironclads", "nowhere"], wild: "verne", film: "generalmagic", colour: "#B5523B", colourIn: "#944330", hand: "#F7F4EE" },
+  z6c1v: { picks: ["bluecross", "telltale", "shortness"], wild: "northanger", film: "zodiac", colour: "#8C2F39", colourIn: "#73272F", hand: "#F7F4EE" },
+  m2t5j: { picks: ["lightprincess", "goldenkey", "onlove"], wild: "secretgarden", film: "eternal", colour: "#9DB7C9", colourIn: "#7398B2", hand: "#171615" },
+  b9f4d: { picks: ["whatisart", "beagle", "nowhere"], wild: "booktea", film: "myarchitect", colour: "#2E4A36", colourIn: "#263D2C", hand: "#F7F4EE" },
+  e5g7s: { picks: ["liberty", "meditations2", "untolast"], wild: "candide", film: "livesofothers", colour: "#C9A227", colourIn: "#A58520", hand: "#171615" },
+  r8u3y: { picks: ["franklin", "valdemar", "efapkon"], wild: "treasure", film: "socialnetwork", colour: "#3E5C8A", colourIn: "#334B71", hand: "#F7F4EE" },
+  a1x6w: { picks: ["joyhides", "boyd", "whylaugh"], wild: "powers", film: "schoolofrock", colour: "#E6A57E", colourIn: "#DC8048", hand: "#171615" },
 };
 const BOX1_DATE = { en: "30 Nov", ro: "30 nov." };
 for (const [code, r] of Object.entries(readers)) {
