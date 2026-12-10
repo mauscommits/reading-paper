@@ -398,7 +398,7 @@ html.mob .jwrap .j6 .jemb2{font-size:12px!important}
 .bxdots{display:none}
 .bxd{width:12px;height:12px;padding:0;border-radius:50%;border:1.5px solid #171615;background:transparent;cursor:pointer}
 .bxd.on{background:#171615}
-html.mob .env{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:block;margin:-112px 0 44px 30px!important;transform:rotate(-4deg)!important;zoom:1.2;z-index:2}
+html.mob .env{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:block;margin:-128px 0 42px 92px!important;transform:rotate(-4deg)!important;zoom:1.02;z-index:2}
 html.mob .bxnav{position:relative!important;left:auto!important;top:auto!important;margin:22px auto 0!important;width:auto!important;height:auto!important;display:flex;align-items:center;justify-content:center;gap:26px;pointer-events:auto}
 html.mob .bxa{position:relative!important;left:auto!important;right:auto!important;top:auto!important;margin:0!important;width:52px;height:52px}
 html.mob .bxa svg{width:22px;height:22px}
@@ -410,7 +410,9 @@ html.mob .ctl{margin-top:18px!important}
 
 /* letter, round 3: realistic paper envelope, tucked under the journal */
 .env{right:auto;left:346px;bottom:78px;width:176px;height:116px;transform:rotate(-3deg);filter:none;z-index:2;--ep:#F7F4EE;--ep2:#EEE9DF;--ep3:#E9E3D7;--es:#C8102E;--em:#8E0B20}
-.env.red{--ep:#B3262E;--ep2:#A6212A;--ep3:#9B1D26;--es:#E3C58A;--em:#9C7A3C}
+.env.red{--ep:#B3262E;--ep2:#B3262E;--ep3:#B3262E;--es:#D9B865;--em:#8C6A2A}
+.env.red .e-line,.env.red .e-crease{stroke:rgba(0,0,0,.22)}
+.env.red .e-body{stroke:rgba(0,0,0,.18)}
 .drawer:not(.noq) .env{left:372px;bottom:62px}
 .envsvg{position:absolute;left:0;top:0;overflow:visible}
 .e-body,.e-top{fill:var(--ep)}.e-side{fill:var(--ep2)}.e-bot{fill:var(--ep3)}
@@ -419,10 +421,18 @@ html.mob .ctl{margin-top:18px!important}
 .e-top{filter:none}
 .e-body{stroke:rgba(23,22,21,.14);stroke-width:1}
 .e-seal path{fill:var(--es)}
-.e-ring{stroke:var(--em);stroke-opacity:.55;stroke-width:1.2}
+.e-ring{stroke:var(--em);stroke-opacity:.5;stroke-width:1}
 .e-mono{font:700 11px/1 'Inter Tight',sans-serif;fill:var(--em);fill-opacity:.75}
 .env:hover,.env:focus-visible{transform:rotate(-1deg) translateY(-3px)}
 .dtray > .item:last-child{z-index:3}
+
+/* mobile: shorter bottom shelf */
+html.mob .dtray{padding-top:12px!important;padding-bottom:16px!important}
+html.mob .dtray > *{zoom:.76!important}
+html.mob .dtray.noq > :nth-child(2),html.mob .dtray > :nth-child(3){zoom:.86!important}
+html.mob .drawer{padding-bottom:16px!important}
+html.mob .bxnav{margin-top:34px!important}
+html.mob .ctl{margin-top:26px!important;margin-bottom:56px!important}
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
@@ -454,7 +464,7 @@ html.mob .ctl{margin-top:18px!important}
         </button>
       </div>
       <sc-if value="{{fbOn}}">
-        <button class="env {{envCls}}" onclick="{{openFb}}" aria-label="{{FB.envAria}}"><svg class="envsvg" viewBox="0 0 176 116" width="176" height="116" aria-hidden="true"><defs><linearGradient id="envg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"></stop><stop offset="1" stop-color="#000000" stop-opacity=".05"></stop></linearGradient><pattern id="envp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="none"></rect><rect width="1" height="1" fill="#000000" fill-opacity=".025"></rect></pattern></defs><rect class="e-body" x="0.5" y="0.5" width="175" height="115" rx="2.5"></rect><path class="e-side" d="M1 3 L76 64 L1 114 Z"></path><path class="e-side" d="M175 3 L100 64 L175 114 Z"></path><path class="e-bot" d="M2 115 L88 54 L174 115 Z"></path><path class="e-line" d="M2 115 L88 54 L174 115"></path><path class="e-top" d="M1 1.5 L88 74 L175 1.5 Z"></path><path class="e-crease" d="M1 1.5 L88 74 L175 1.5"></path><rect x="0.5" y="0.5" width="175" height="115" rx="2.5" fill="url(#envp)"></rect><g class="e-seal" transform="translate(88 72)"><path d="M0 -13.5 C4 -14 8 -12 10.5 -9 C13.5 -6 14 -2 13.5 2 C13.2 6 11 9.5 7.5 11.8 C4 14 -1 14.3 -5 13 C-9 11.5 -12.5 8.5 -13.6 4.5 C-14.6 0.5 -13.5 -4 -11 -7.5 C-8.5 -11 -4.5 -13.2 0 -13.5 Z"></path><circle r="8.6" fill="none" class="e-ring"></circle><text y="4.2" text-anchor="middle" class="e-mono">B</text></g></svg></button>
+        <button class="env {{envCls}}" onclick="{{openFb}}" aria-label="{{FB.envAria}}"><svg class="envsvg" viewBox="0 0 176 116" width="176" height="116" aria-hidden="true"><defs><linearGradient id="envg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"></stop><stop offset="1" stop-color="#000000" stop-opacity=".05"></stop></linearGradient><pattern id="envp" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="none"></rect><rect width="1" height="1" fill="#000000" fill-opacity=".025"></rect></pattern></defs><rect class="e-body" x="0.5" y="0.5" width="175" height="115" rx="2.5"></rect><path class="e-side" d="M1 3 L76 64 L1 114 Z"></path><path class="e-side" d="M175 3 L100 64 L175 114 Z"></path><path class="e-bot" d="M2 115 L88 54 L174 115 Z"></path><path class="e-line" d="M2 115 L88 54 L174 115"></path><path class="e-top" d="M1 1.5 L88 74 L175 1.5 Z"></path><path class="e-crease" d="M1 1.5 L88 74 L175 1.5"></path><g class="e-seal" transform="translate(88 72)"><path d="M0 -13.5 C4 -14 8 -12 10.5 -9 C13.5 -6 14 -2 13.5 2 C13.2 6 11 9.5 7.5 11.8 C4 14 -1 14.3 -5 13 C-9 11.5 -12.5 8.5 -13.6 4.5 C-14.6 0.5 -13.5 -4 -11 -7.5 C-8.5 -11 -4.5 -13.2 0 -13.5 Z"></path><circle r="8.6" fill="none" class="e-ring"></circle><text y="4.2" text-anchor="middle" class="e-mono">B</text></g></svg></button>
       </sc-if>
       <span class="pull" aria-hidden="true"></span>
     </div>
@@ -3088,7 +3098,7 @@ class Component extends DCLogic {
           prevBox: () => (a.boxSel || 0) > 0 && this.pickBox((a.boxSel || 0) - 1),
           nextBox: () => this.own && this.own.boxes && (a.boxSel || 0) < this.own.boxes.length - 1 && this.pickBox((a.boxSel || 0) + 1),
           drawerCls: h ? "drawer kraft" : "drawer kraft noq",
-          envCls: /[?&]env=red\b/.test(location.search) ? "red" : "",
+          envCls: /[?&]env=cream\b/.test(location.search) ? "" : "red",
           dtrayCls: h ? "dtray" : "dtray noq",
           deliveredDay: i.isPast && i.date ? l.deliveredOn.replace("{d}", c(i.date)) : (() => {
             let u;
