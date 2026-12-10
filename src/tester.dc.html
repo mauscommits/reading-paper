@@ -451,6 +451,14 @@ html.mob .tray .wband .obi .ob2{font-size:19px!important}
 html.mob .tray .wband .obi .ob1{font-size:22px!important}
 html.mob .bxnav.closed{height:auto!important;margin-top:18px!important}
 html.mob body{overflow-x:hidden}
+
+/* round 9: box colours on dots, thinner arrow rings, no rings on mobile */
+.bxd{border-color:var(--dc,#171615)!important;border-width:2px!important}
+.bxd.on{background:var(--dc,#171615)!important}
+.bxa{border-width:1px!important}
+html.mob .bxa{border:0!important;background:transparent!important;width:56px!important;height:56px!important}
+html.mob .bxa svg{width:30px!important;height:30px!important}
+html.mob .bxd{border-width:3px!important}
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
@@ -570,7 +578,7 @@ html.mob body{overflow-x:hidden}
 
   <sc-if value="{{showNav}}"><nav class="{{navCls}}" aria-label="{{T.yourBoxes}}">
     <button class="bxa prev" onclick="{{prevBox}}" disabled="{{noPrev}}" aria-label="{{T.prevBox}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-    <span class="bxdots"><sc-for list="{{boxTabs}}" as="bt"><button class="{{bt.dcls}}" onclick="{{bt.pick}}" aria-label="{{bt.label}}" aria-current="{{bt.cur}}"></button></sc-for></span>
+    <span class="bxdots"><sc-for list="{{boxTabs}}" as="bt"><button class="{{bt.dcls}}" onclick="{{bt.pick}}" aria-label="{{bt.label}}" aria-current="{{bt.cur}}" style="--dc: {{bt.dc}}"></button></sc-for></span>
     <button class="bxa next" onclick="{{nextBox}}" disabled="{{noNext}}" aria-label="{{T.nextBox}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
   </nav></sc-if>
   <div class="ctl">
@@ -3151,6 +3159,7 @@ class Component extends DCLogic {
               cur: g === (a.boxSel || 0) ? "true" : "false",
               cls: g === (a.boxSel || 0) ? "bxt on" : "bxt",
               dcls: g === (a.boxSel || 0) ? "bxd on" : "bxd",
+              dc: u.colour || o.colour || "#171615",
               pick: () => this.pickBox(g),
             }));
           })(),
