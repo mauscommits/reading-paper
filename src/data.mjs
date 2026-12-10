@@ -2169,6 +2169,7 @@ for (const [code, r] of Object.entries(readers)) {
 }
 
 t.en.yourBoxes = "Your boxes"; t.ro.yourBoxes = "Cutiile tale";
+t.en.captionNoQuote = "3 picks, a wildcard, a film and your journal"; t.ro.captionNoQuote = "3 alegeri, o surpriză, un film și jurnalul tău";
 t.en.prevBox = "Previous box"; t.ro.prevBox = "Cutia anterioară";
 t.en.nextBox = "Next box"; t.ro.nextBox = "Cutia următoare";
 const RP = { endpoint, items, shelves, readers, t, stickers };

@@ -23,7 +23,7 @@ def get(repo, path):
 
 class Body(HTMLParser):
     def __init__(self):
-        super().__init__(); self.sections = []; self.buf = None; self.kind = None; self.skip = 0; self.skiptag = None
+        super().__init__(); self.sections = []; self.buf = None; self.kind = None; self.skip = 0; self.skiptag = None; self.hg = 0
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if self.skip: 
@@ -31,7 +31,11 @@ class Body(HTMLParser):
             return
         if "noteref" in (a.get("epub:type") or "") or tag == "sup":
             self.skip, self.skiptag = 1, tag; return
-        if tag in ("h2", "h3", "h4", "hgroup") and self.kind is None:
+        if tag == "hgroup":
+            self.hg, self.kind, self.buf = 1, "h", []
+        elif self.hg and tag in ("h2", "h3", "h4", "h5", "h6", "p"):
+            if self.buf and "".join(self.buf).strip(): self.buf.append(" · ")
+        elif tag in ("h2", "h3", "h4") and self.kind is None:
             self.kind, self.buf = "h", []
         elif tag == "p" and self.kind is None:
             self.kind, self.buf = "p", []
@@ -41,7 +45,10 @@ class Body(HTMLParser):
         if self.skip:
             if tag == self.skiptag: self.skip -= 1
             return
+        if self.hg and tag != "hgroup":
+            return
         if self.kind == "h" and tag in ("h2", "h3", "h4", "hgroup"):
+            self.hg = 0
             text = re.sub(r"\s+", " ", "".join(self.buf)).strip()
             if text:
                 if self.sections and not self.sections[-1]["p"]:
