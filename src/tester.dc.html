@@ -379,14 +379,44 @@ html.mob .tray .wband .obi .ob2{font-size:15px!important}
 html.mob .jwrap .journal.j6{padding:34px 22px 18px 36px}
 html.mob .jwrap .j6 .jemb{font-size:32px!important}
 html.mob .jwrap .j6 .jemb2{font-size:12px!important}
+
+/* box No. 2 round 2: book-sized journal, flat envelope, arrows */
+.journal{width:216px;height:326px}
+.jwrap{width:326px;height:216px}
+.jwrap .journal{margin:-163px 0 0 -108px}
+.j6 .jemb{font-size:30px}.j6 .jemb2{font-size:10px}
+.j6 .jrib{left:150px;width:10px;height:40px;bottom:-32px}
+.dtray .jwrap{margin-top:-6px}
+.env{right:auto;left:calc(50% - 75px);bottom:30px;transform:rotate(-2deg);filter:none}
+.drawer:not(.noq) .env{left:auto;right:300px;bottom:22px}
+.env .eb{background:#EADFC9;box-shadow:0 1px 0 rgba(23,22,21,.12),0 6px 10px -8px rgba(23,22,21,.35)}
+.env .seal{box-shadow:none}
+.env svg path:first-child{stroke:#DCCDB0}
+.bxnav{position:absolute;left:50%;top:98px;width:940px;margin-left:-470px;height:540px;pointer-events:none;z-index:15}
+.bxa{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:1.5px solid #171615;background:#F1EEE8;color:#171615;display:grid;place-items:center;cursor:pointer;pointer-events:auto;transition:transform .2s var(--ease),opacity .2s}
+.bxa.prev{left:-92px}.bxa.next{right:-92px}
+.bxa:hover:not(:disabled){transform:scale(1.06)}
+.bxa:disabled{opacity:.25;cursor:default}
+.bxa:focus-visible,.bxd:focus-visible{outline:2px solid #C8102E;outline-offset:3px}
+.bxdots{display:none}
+.bxd{width:12px;height:12px;padding:0;border-radius:50%;border:1.5px solid #171615;background:transparent;cursor:pointer}
+.bxd.on{background:#171615}
+html.mob .env{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:block;margin:-74px auto 14px!important;transform:rotate(-2deg)!important;zoom:1.25;z-index:4}
+html.mob .bxnav{position:relative!important;left:auto!important;top:auto!important;margin:22px auto 0!important;width:auto!important;height:auto!important;display:flex;align-items:center;justify-content:center;gap:26px;pointer-events:auto}
+html.mob .bxa{position:relative!important;left:auto!important;right:auto!important;top:auto!important;margin:0!important;width:64px;height:64px}
+html.mob .bxa svg{width:28px;height:28px}
+html.mob .bxdots{display:flex;gap:14px;align-items:center}
+html.mob .bxd{width:18px;height:18px;position:relative}
+html.mob .bxd::after{content:'';position:absolute;inset:-14px}
+html.mob .ctl{margin-top:18px!important}
+
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
   <svg class="grain" aria-hidden="true"><filter id="gD"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .2 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gD)"></rect></svg>
 
   <header style="position: absolute; top: 0; left: 0; right: 0; height: 84px; padding: 0 32px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; z-index: 10">
-    <sc-if value="{{noTabs}}"><span style="justify-self: start; font: 500 15px/1.3 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: #171615">{{T.edition}}</span></sc-if>
-    <sc-if value="{{hasTabs}}"><div class="bxtabs" role="group" aria-label="{{T.yourBoxes}}"><sc-for list="{{boxTabs}}" as="bt"><button class="{{bt.cls}}" onclick="{{bt.pick}}" aria-pressed="{{bt.on}}">{{bt.label}}<sc-if value="{{bt.isNew}}"><span class="bxn">{{bt.newTxt}}</span></sc-if></button></sc-for></div></sc-if>
+    <span style="justify-self: start; font: 500 15px/1.3 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: #171615">{{T.edition}}</span>
     <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
       <span style="font: 700 24px/1 'Inter Tight', sans-serif; letter-spacing: -0.05em">The Bookbox</span>
     </div>
@@ -395,7 +425,7 @@ html.mob .jwrap .j6 .jemb2{font-size:12px!important}
 
 
   <div class="scene {{sceneCls}}" ref="{{setScene}}" style="transform: {{sceneBase}}; filter: {{sceneFilter}}">
-    <div class="drawer kraft" ref="{{setDrawer}}">
+    <div class="{{drawerCls}}" ref="{{setDrawer}}">
       <div class="{{dtrayCls}}">
         <button class="item" onclick="{{openFilm}}" aria-label="{{T.filmTip}}: {{film.title}}" style="transform: translateY(16px) rotate(-3deg)">
           <span class="tip lbl">{{T.filmTip}}</span>
@@ -411,7 +441,7 @@ html.mob .jwrap .j6 .jemb2{font-size:12px!important}
         </button>
       </div>
       <sc-if value="{{fbOn}}">
-        <button class="env" onclick="{{openFb}}" aria-label="{{FB.envAria}}"><span class="eb"></span><svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true"><path d="M2 98 L58 46 M148 98 L92 46" fill="none" stroke="#D8C7A6" stroke-width="1.5"></path><path d="M0 0 H150 L75 54 Z" fill="#F1E7D3"></path><path d="M2 3 L75 55 L148 3" fill="none" stroke="#C9B48E" stroke-width="2"></path></svg><span class="seal"></span><span class="etag">{{FB.envTag}}</span></button>
+        <button class="env" onclick="{{openFb}}" aria-label="{{FB.envAria}}"><span class="eb"></span><svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true"><path d="M2 98 L58 46 M148 98 L92 46" fill="none" stroke="#D8C7A6" stroke-width="1.5"></path><path d="M0 0 H150 L75 54 Z" fill="#F1E7D3"></path><path d="M2 3 L75 55 L148 3" fill="none" stroke="#C9B48E" stroke-width="2"></path></svg><span class="seal"></span></button>
       </sc-if>
       <span class="pull" aria-hidden="true"></span>
     </div>
@@ -497,6 +527,11 @@ html.mob .jwrap .j6 .jemb2{font-size:12px!important}
     </div>
   </div>
 
+  <sc-if value="{{showNav}}"><nav class="bxnav" aria-label="{{T.yourBoxes}}">
+    <button class="bxa prev" onclick="{{prevBox}}" disabled="{{noPrev}}" aria-label="{{T.prevBox}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <span class="bxdots"><sc-for list="{{boxTabs}}" as="bt"><button class="{{bt.dcls}}" onclick="{{bt.pick}}" aria-label="{{bt.label}}" aria-current="{{bt.cur}}"></button></sc-for></span>
+    <button class="bxa next" onclick="{{nextBox}}" disabled="{{noNext}}" aria-label="{{T.nextBox}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+  </nav></sc-if>
   <div class="ctl">
     <sc-if value="{{isClosed}}"><button class="btnp" onclick="{{open}}">{{T.open}}</button></sc-if>
     <sc-if value="{{isOpen}}"><button class="btng" onclick="{{shut}}" style="background: #F1EEE8">{{T.close}}</button></sc-if>
@@ -3025,13 +3060,21 @@ class Component extends DCLogic {
               isNew: g === last,
               newTxt: n === "ro" ? " · nouă" : " · new",
               on: String(g === (a.boxSel || 0)),
+              cur: g === (a.boxSel || 0) ? "true" : "false",
               cls: g === (a.boxSel || 0) ? "bxt on" : "bxt",
+              dcls: g === (a.boxSel || 0) ? "bxd on" : "bxd",
               pick: () => this.pickBox(g),
             }));
           })(),
           hasTabs: !!(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
           noTabs: !(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1),
           hasQuote: !!h,
+          showNav: !!(this.own && !this.own.private && a.peek == null && this.own.boxes && this.own.boxes.length > 1) && a.stage === "open",
+          noPrev: !((a.boxSel || 0) > 0),
+          noNext: !(this.own && this.own.boxes && (a.boxSel || 0) < this.own.boxes.length - 1),
+          prevBox: () => (a.boxSel || 0) > 0 && this.pickBox((a.boxSel || 0) - 1),
+          nextBox: () => this.own && this.own.boxes && (a.boxSel || 0) < this.own.boxes.length - 1 && this.pickBox((a.boxSel || 0) + 1),
+          drawerCls: h ? "drawer kraft" : "drawer kraft noq",
           dtrayCls: h ? "dtray" : "dtray noq",
           deliveredDay: i.isPast && i.date ? l.deliveredOn.replace("{d}", c(i.date)) : (() => {
             let u;
