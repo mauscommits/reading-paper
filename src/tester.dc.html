@@ -459,6 +459,14 @@ html.mob body{overflow-x:hidden}
 html.mob .bxa{border:0!important;background:transparent!important;width:56px!important;height:56px!important}
 html.mob .bxa svg{width:30px!important;height:30px!important}
 html.mob .bxd{border-width:3px!important}
+
+/* Contents as a left drawer (Lithium-style) */
+.nrtoc{inset:0 auto 0 0!important;width:min(380px,86%)!important;transform:translateX(-102%)!important;z-index:8!important;box-shadow:14px 0 36px -14px rgba(23,22,21,.4);border-right:1px solid rgba(23,22,21,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s!important}
+.rd.toc .nrtoc{transform:none!important;transition:transform .3s cubic-bezier(.2,.8,.2,1)!important}
+.nrscrim{position:absolute;inset:0;z-index:7;background:rgba(23,22,21,.34);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;cursor:pointer}
+.rd.toc .nrscrim{opacity:1;visibility:visible;transition:opacity .25s}
+.nrtoc li.cur button{font-weight:700}
+.nrtoc li.cur{box-shadow:inset 3px 0 0 #171615}
 </style>
 </helmet>
 <div class="pd" ref="{{setRoot}}" tabindex="0" onkeydown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; background: #F1EEE8; color: #171615; outline: none; --kraft: {{boxC}}; --kraftIn: {{boxIn}}">
@@ -1880,6 +1888,10 @@ class Component extends DCLogic {
             (W = i("ol")),
             R.appendChild(W),
             c.appendChild(R),
+            (() => {
+              let sc = i("div", "nrscrim");
+              (sc.addEventListener("click", () => c.classList.remove("toc")), c.appendChild(sc));
+            })(),
             D.addEventListener("click", () => c.classList.remove("toc")),
             J.addEventListener("click", () => {
               (at(), c.classList.add("toc"), this.track("read_toc", a));
@@ -2139,13 +2151,17 @@ class Component extends DCLogic {
             A.addEventListener(
               "scroll",
               () => {
+                if (Date.now() - T0 < 1800) return void (D = A.scrollTop);
                 c.classList.contains("chrome") &&
                   Math.abs(A.scrollTop - D) > 40 &&
                   !H &&
+                  !c.classList.contains("toc") &&
                   c.classList.remove("chrome");
               },
               { passive: !0 },
             ));
+          let T0 = Date.now();
+          (c.classList.add("chrome"), (D = A.scrollTop));
         }
         let Z = 0;
         A.addEventListener(
