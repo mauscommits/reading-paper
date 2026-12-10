@@ -2002,6 +2002,38 @@ export const stickers = {
  "sparkles": "<path fill=\"#f9c23c\" d=\"M10.52 7.052a1.17 1.17 0 0 1-.639-.636L8.93 4.257c-.178-.343-.69-.343-.858 0l-.952 2.16a1.28 1.28 0 0 1-.638.635l-1.214.524a.462.462 0 0 0 0 .838l1.214.524c.293.121.523.353.638.636l.952 2.169c.178.343.69.343.858 0l.952-2.17c.126-.282.356-.504.638-.635l1.214-.524a.462.462 0 0 0 0-.838zm15.054 6.503a3.73 3.73 0 0 1-1.922-1.977L20.79 4.81a1.432 1.432 0 0 0-2.58 0l-2.863 6.768a3.8 3.8 0 0 1-1.921 1.977l-3.622 1.64c-1.072.53-1.072 2.08 0 2.61l3.622 1.64a3.74 3.74 0 0 1 1.922 1.977l2.862 6.768a1.432 1.432 0 0 0 2.58 0l2.863-6.768a3.8 3.8 0 0 1 1.921-1.977l3.622-1.64c1.072-.53 1.072-2.08 0-2.61zM8.281 20.33c.16.392.454.696.822.872l1.55.725a.646.646 0 0 1 0 1.146l-1.55.725c-.368.176-.661.49-.822.872l-1.228 2.977a.61.61 0 0 1-1.106 0L4.72 24.67a1.66 1.66 0 0 0-.822-.872l-1.55-.725a.646.646 0 0 1 0-1.146l1.55-.725c.368-.176.661-.49.822-.872l1.228-2.977a.61.61 0 0 1 1.106 0z\"/>"
 };
 
+// ---- Box No. 2 (Dec 2026) -------------------------------------------------
+// New items for box No. 2. `bandGenres` is what the wildcard's belly band shows.
+items.pg.ext = "paulgraham.com";
+Object.assign(items, {
+  bush: { title: "As We May Think", author: "Vannevar Bush", fmt: { en: "Essay", ro: "Eseu" }, time: "40 min", bg: "#333331", fg: "#F3E6D0", shape: "h",
+    url: "https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/", act: "read", ext: "The Atlantic",
+    blurb: { en: "A 1945 essay imagining the “memex”, a desk that stores and links everything you read. It foresaw hypertext and the web.", ro: "Un eseu din 1945 care își imaginează „memex”-ul, un birou care păstrează și leagă tot ce citești. A anticipat hipertextul și internetul." },
+    why: { en: "The web, designed on paper 50 years early.", ro: "Internetul, proiectat pe hârtie cu 50 de ani mai devreme." } },
+  morris: { title: "The Beauty of Life", author: "William Morris", fmt: { en: "Lecture", ro: "Prelegere" }, time: "50 min", bg: "#D9B45F", fg: "#171615", shape: "s",
+    url: "https://www.gutenberg.org/ebooks/3773", act: "read", ext: "Gutenberg",
+    blurb: { en: "An 1880 lecture by the designer of the Arts and Crafts movement: “Have nothing in your houses that you do not know to be useful, or believe to be beautiful.”", ro: "O prelegere din 1880 a designerului mișcării Arts and Crafts despre lucrurile utile și frumoase din jurul nostru." },
+    why: { en: "Where “useful or beautiful” comes from.", ro: "De unde vine „util sau frumos”." } },
+  verne: { title: "Around the World in Eighty Days", author: "Jules Verne", fmt: { en: "Book", ro: "Carte" }, time: "4 h 30 min", bg: "#26364F", fg: "#F3E6D0", shape: "c", text: "verne",
+    bandGenres: { en: "Adventure · Travel", ro: "Aventură · Călătorie" },
+    blurb: { en: "Phileas Fogg bets his fortune that he can circle the globe in 80 days, on a timetable down to the minute.", ro: "Phileas Fogg își pariază averea că poate înconjura globul în 80 de zile, după un orar calculat la minut." },
+    why: { en: "Outside your shelf: a startup plan, run on trains and steamships.", ro: "Din afara raftului tău: un plan de startup, pe trenuri și vapoare." } },
+  generalmagic: { film: true, title: "General Magic", by: "Sarah Kerruish & Matt Maude", year: "2018", genre: { en: "Documentary", ro: "Documentar" }, runtime: "1 h 33 min",
+    blurb: { en: "The 1990s startup that designed the smartphone fifteen years too early, and the people who went on to build it for real.", ro: "Startupul din anii ’90 care a proiectat smartphone-ul cu 15 ani prea devreme și oamenii care l-au construit apoi cu adevărat." },
+    why: { en: "Being right too early, told from the inside.", ro: "Să ai dreptate prea devreme, povestit din interior." } },
+});
+
+// Each tester's boxes, oldest first. Box No. 1 is the original top-level picks.
+const BOX2 = {
+  h3n8q: { picks: ["pg", "bush", "morris"], wild: "verne", film: "generalmagic" },
+};
+const BOX1_DATE = { en: "30 Nov", ro: "30 nov." };
+for (const [code, r] of Object.entries(readers)) {
+  const b1 = { picks: r.picks, wild: r.wild, film: r.film, quote: r.quote, wildAsBook: r.wildAsBook, wildRibbon: r.wildRibbon, date: BOX1_DATE };
+  r.boxes = BOX2[code] ? [b1, Object.assign({ wildBand: true }, BOX2[code])] : [b1];
+}
+
+t.en.yourBoxes = "Your boxes"; t.ro.yourBoxes = "Cutiile tale";
 const RP = { endpoint, items, shelves, readers, t, stickers };
 const dest = process.argv[2];
 if (dest) fs.writeFileSync(dest, "window.__RP=" + JSON.stringify(RP) + ";\n");
