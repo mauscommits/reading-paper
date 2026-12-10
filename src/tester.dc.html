@@ -936,6 +936,39 @@ class Component extends DCLogic {
         h = (h * 60 + 180 + 360) % 360;
         return "hsl(" + Math.round(h) + " 62% 62%)";
       }
+      partify(secs, item, lang) {
+        // Texts with fewer than two headings get split into parts, so every reader has Contents.
+        if (!Array.isArray(secs) || secs.some((q) => q.img && q.img.length)) return secs;
+        let title = item.title || "",
+          heads = secs.filter((q, S) => {
+            let h = (q.h || "").trim();
+            S === 0 && h.indexOf(title) === 0 && (h = h.slice(title.length).replace(/^\s*·\s*/, ""));
+            return !!h;
+          }).length;
+        if (heads >= 2) return secs;
+        let paras = [];
+        secs.forEach((q) => (q.p || []).forEach((t) => paras.push(t)));
+        if (paras.length < 2) return secs;
+        let wc = (t) => String(t).split(/\s+/).length,
+          total = paras.reduce((n, t) => n + wc(t), 0),
+          parts = Math.max(2, Math.min(8, Math.round(total / 1500))),
+          per = total / parts,
+          word = lang === "ro" ? "Partea " : "Part ",
+          out = [],
+          first = secs.find((q) => (q.h || "").trim());
+        first && out.push({ h: first.h, lvl: 2, p: [] });
+        let cur = null, acc = 0, n = 0;
+        paras.forEach((t, x) => {
+          if (!cur || (acc >= per * n && n < parts && paras.length - x >= 1)) {
+            n++;
+            cur = { h: word + n, lvl: 3, p: [] };
+            out.push(cur);
+          }
+          cur.p.push(t);
+          acc += wc(t);
+        });
+        return out;
+      }
       boxT() {
         let b = this.curBox(),
           no = (this.lang === "ro" ? "Nr. " : "No. ") + (b.no || 1);
@@ -1999,7 +2032,7 @@ class Component extends DCLogic {
                         " min " +
                         ($ ? "r\u0103mase \xEEn carte" : "left in book")
                       : C + "%"),
-                (J.style.visibility = G.length >= 2 ? "visible" : "hidden"),
+                (J.style.visibility = G.length >= 1 ? "visible" : "hidden"),
                 (this.nrCur = U));
             }
             (C > ft && (ft = C),
@@ -2186,6 +2219,7 @@ class Component extends DCLogic {
             );
           },
           Nt = (k) => {
+            k = this.partify(k, l, d);
             ((et.textContent = ""),
               k.forEach((q, S) => {
                 let U = q.h || "";
