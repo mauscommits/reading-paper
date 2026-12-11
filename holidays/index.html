@@ -4337,7 +4337,7 @@ const Q = new URLSearchParams(location.search); const SIDE = Q.get('layout') ===
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GEN = !!window.ADVENT_GENERAL, ASSET = window.ADVENT_ASSET || '../advent-assets/';
 if (GEN) { document.title = 'Happy Winter Holidays! ✦'; const h = document.querySelector('header h1'); if (h) h.textContent = 'Happy Winter Holidays!'; const sb = document.querySelector('header .sub'); if (sb) sb.innerHTML = 'a cabinet of good wishes &amp; small guardians <br>from around the world'; }
-const KEY = GEN ? 'winter-advent-2026-c' : 'smiley-advent-2026-v3' + (PEEK ? '-peek' : ''); let opened = []; try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+const KEY = GEN ? 'winter-advent-2026-d' : 'smiley-advent-2026-v3' + (PEEK ? '-peek' : ''); let opened = []; try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} };
 const canOpen = d => true;
 const D = (day, kind, t, w, h, k, name, p, g, extra) => Object.assign({ day, kind, t, w, h, info: { k: (GEN ? 'No. ' : 'Day ') + day + ' · ' + k, h: name, p, g } }, extra || {});
