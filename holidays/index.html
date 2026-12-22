@@ -112,8 +112,7 @@ body.pf header h1{font-family:'IM Fell English',Georgia,serif;font-style:italic;
 body.lk h1{font:500 clamp(30px,4vw,52px)/1.1 'Inter Display',Inter,sans-serif!important;letter-spacing:-.03em!important;text-shadow:none!important}
 body.lk h1 i{font:italic 400 1.08em/1 'Instrument Serif',serif;letter-spacing:-.01em}
 body.lk .sub{font:400 clamp(14px,1.2vw,17px)/1.5 Inter,sans-serif!important;text-shadow:none!important}
-body.lk-daylight,body.lk-model{background-color:#F7F7F6;background-image:linear-gradient(#F7F7F6,#F7F7F6),linear-gradient(#E4E4E2,#E4E4E2),linear-gradient(to right,#E4E4E2 1px,transparent 1px),linear-gradient(to bottom,#E4E4E2 1px,transparent 1px);background-size:799px 100%,801px 100%,80px 80px,80px 80px;background-position:50% 0,50% 0,calc(50% + 40px) -1px,0 -1px;background-repeat:no-repeat,no-repeat,repeat,repeat}
-@media(max-width:860px){body.lk-daylight,body.lk-model{background-image:none}}
+body.lk-daylight,body.lk-model{background:#F7F7F6}
 html:has(body.lk-daylight),html:has(body.lk-model){background:#F7F7F6}
 body.lk-daylight h1,body.lk-model h1{color:#1F1F1E!important}body.lk-daylight .sub,body.lk-model .sub,body.lk-daylight #ld,body.lk-model #ld{color:#5E5E5C!important}
 body.lk-daylight #glow,body.lk-model #glow{display:none!important}
@@ -124,7 +123,6 @@ body.lk .card h3{font:500 24px/1.2 Inter,sans-serif;letter-spacing:-.02em;color:
 body.lk .x{color:#1F1F1E;border-color:#E4E4E2;border-radius:4px}
 body.lk .lp{box-shadow:0 0 0 1px #E4E4E2;background-color:#fff}body.lk .lp .to,body.lk .lp .bd,body.lk .lp .fr{color:#1F1F1E}
 body.lk .toast{font:400 14px Inter,sans-serif;background:#2B2B2A;border:0;border-radius:4px;color:#F7F7F6}
-body.lk-daylight .plate{font:400 13px/1 Inter,sans-serif!important;background:#2B2B2A!important;color:#F7F7F6!important;border:0!important;box-shadow:none!important;border-radius:4px!important;text-shadow:none!important;letter-spacing:0!important}body.lk-daylight .plate::before,body.lk-daylight .plate::after{display:none!important}
 
 body.lk .whisper,body.lk .hint,body.lk .wsp{font:400 14px Inter,sans-serif!important;color:#5E5E5C!important;text-shadow:none!important}
 body.lk-daylight .new,body.lk-model .new,body.lk .new{background:#2B2B2A;color:#F7F7F6}
@@ -148,14 +146,32 @@ body.lk-views{overflow:hidden}body.lk-views canvas#c{height:calc(100dvh - 52px)!
 body.lk-views canvas#c,body.lk-views #ff,body.lk-views .plate,body.lk-views .new{transition:opacity .2s ease,translate .28s ease}
 body.sw canvas#c,body.sw #ff,body.sw .plate,body.sw .new{opacity:0;translate:var(--sx,0) 0}body.sw-in canvas#c,body.sw-in #ff,body.sw-in .plate,body.sw-in .new{transition:none}
 body.lk-daylight .whisper,body.lk-model .whisper{left:calc(50% - 150px);right:calc(50% - 150px);padding:2px 0}
+/* counter: silver on grey; daylight and night keep the original brass */
+body.lk-model .plate{background:linear-gradient(180deg,#F1F1EF 0%,#D2D2CF 38%,#B4B4B1 62%,#CFCFCC 100%);border-color:#949491;color:#2B2B2A;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+body.lk-model .plate::before,body.lk-model .plate::after{background:radial-gradient(circle at 35% 35%,#FFFFFF,#7A7A77)}
+/* card ornaments, options: ?orn=1|2|3 */
+.card .od{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+body[class*=orn] .card{padding:34px 40px 32px}body[class*=orn] .card>*:not(.od):not(.x):not(.onum){position:relative;z-index:1}
+.onum{position:absolute;left:0;right:0;text-align:center;pointer-events:none;z-index:0;display:none}
+body.orn3.lk-model .onum{display:block;top:20px;left:32px;right:auto;font:300 120px/1 'Inter Display',Inter,sans-serif;letter-spacing:-.07em;color:#C4C4C1}
+body.orn2.lk-daylight .onum{display:block;position:relative;margin:0 0 -6px;font:italic 400 34px/1 'Instrument Serif',serif;color:#9A7434}
+body.orn2.lk-daylight .card .k{padding-top:16px}
+body.orn1 .card .x,body.orn2 .card .x{right:30px;top:30px}
+body.orn2.lk-model .card .drag{margin-top:16px}
+body[class*=orn].lk-daylight .card .gd{border-color:rgba(154,116,52,.45)}
+@media(max-width:480px){body[class*=orn] .card{padding:32px 30px 28px}}
+body[class*=orn] .card .gp{text-wrap:balance}
+body.orn3.lk-daylight .card .drag{margin-top:14px}
+body.orn1.lk-daylight .card{box-shadow:none}
+body[class*=orn] .card .x{z-index:3}
 </style></head><body class="night pf">
 <header><h1>Happy Winter Holidays!</h1><p class="sub">a cabinet of good wishes &amp; small guardians <br>from around the world</p></header>
 <script>// three looks for the portfolio page: ?look=model | daylight | framed, and &views=1 adds the switch.
 // Without ?look= the cabinet stays exactly as it was.
-(() => { const q = new URLSearchParams(location.search), ORDER = ['model', 'daylight', 'framed'], NAMES = { model: 'Grey', daylight: 'Daylight', framed: 'Night' };
+(() => { const q = new URLSearchParams(location.search), ORDER = ['model', 'daylight', 'framed'], NAMES = { model: 'Paper', daylight: 'Walnut', framed: 'Night' };
   let L = q.get('look'); if (!ORDER.includes(L)) return; const B = document.body, VIEWS = q.has('views'); B.classList.add('lk'); if (VIEWS) B.classList.add('lk-views');
   const title = () => { const h = document.querySelector('h1'); if (!h.querySelector('i')) h.innerHTML = 'Happy <i>winter</i> holidays'; }; title(); addEventListener('load', () => { title(); setTimeout(title, 400); });
-  const cls = () => { ORDER.forEach(n => B.classList.toggle('lk-' + n, n === L)); window.__day = L !== 'framed'; window.__look_name = L; }; cls();
+  const cls = () => { ORDER.forEach(n => B.classList.toggle('lk-' + n, n === L)); window.__day = L !== 'framed'; window.__look_name = L; window.__orn && window.__orn(); }; cls();
   const mask = document.createElement('div'); mask.className = 'lkmask'; const top = () => B.appendChild(mask); top(); document.addEventListener('DOMContentLoaded', top);
   const placeMask = () => { mask.style.top = Math.round(document.querySelector('header').getBoundingClientRect().bottom + 8) + 'px'; }; placeMask(); addEventListener('resize', placeMask); addEventListener('load', placeMask); if (document.fonts) document.fonts.ready.then(() => { title(); placeMask(); });
   let S = null, keep = null, soft = [], doors = [];
@@ -204,7 +220,32 @@ body.lk-daylight .whisper,body.lk-model .whisper{left:calc(50% - 150px);right:ca
 <form id="mf" autocomplete="off"><input id="mn" maxlength="40" placeholder="your name (optional)"><textarea id="mb" maxlength="500" rows="3" placeholder="write your note…" required></textarea><div class="mrow"><span id="mc">0 / 500</span><button id="ms" type="submit">post it ✦</button></div><p id="mst" class="mst" aria-live="polite"></p></form>
 <div class="ml" id="ml"></div></div></div>
 <div class="letter" id="letter" role="dialog" aria-modal="true"><div class="lp"><button class="x" id="lx" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><p class="to" id="lt"></p><p class="bd" id="lb"></p><p class="fr" id="lf"></p><div class="lnav"><button id="lpv" aria-label="Previous note">‹</button><span id="ln"></span><button id="lnx" aria-label="Next note">›</button></div></div></div>
-<div class="toast" id="toast"></div>
+<script>// card ornaments: Grey is a drawing sheet, Daylight is the brass door frame, Night stays plain (?orn=0..3 tries the others)
+(() => { if (!window.__look_name) return; const ask = (location.search.match(/orn=([0-3])/) || [])[1], WIN = { model: '2', daylight: '1' }; let N = '0', wide = 148;
+  const pick = () => { N = window.__look_name === 'framed' ? '0' : ask || WIN[window.__look_name] || '0'; document.body.classList.remove('orn1', 'orn2', 'orn3'); if (N !== '0') document.body.classList.add('orn' + N); };
+  const card = document.querySelector('.info .card'), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'od'); svg.setAttribute('aria-hidden', 'true'); card.prepend(svg);
+  const num = document.createElement('div'); num.className = 'onum'; num.setAttribute('aria-hidden', 'true'); card.insertBefore(num, document.getElementById('ik'));
+  const y = id => { const e = document.getElementById(id); return e.offsetTop + e.offsetHeight; };
+  const draw = () => { const w = card.clientWidth, h = card.scrollHeight, day = document.body.classList.contains('lk-daylight'), grey = document.body.classList.contains('lk-model'); svg.setAttribute('width', w); svg.setAttribute('height', h); const k = document.getElementById('ik').textContent, n = (k.match(/\d+/) || ['✦'])[0]; num.textContent = n; let o = '';
+    const ln = (d, c, s = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}"/>`, base = y('ic'), m = w / 2;
+    if (grey) { const c = '#949491', l = '#C4C4C1';
+      if (N === '1') { const i = 12.5; o = `<rect x="${i}" y="${i}" width="${w - 2 * i}" height="${h - 2 * i}" fill="none" stroke="#C4C4C1"/>` + [[i + 9, i + 9], [w - i - 9, i + 9], [i + 9, h - i - 9], [w - i - 9, h - i - 9]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#5E5E5C"/>`).join('') + `<circle cx="${w - i}" cy="${h / 2}" r="5" fill="#fff" stroke="#5E5E5C" stroke-width="1.5"/>`; }
+      if (N === '2') { const i = 14.5, t = 16; o = ln(`M${i} ${i + t}V${i}H${i + t}M${w - i - t} ${i}H${w - i}V${i + t}M${w - i} ${h - i - t}V${h - i}H${w - i - t}M${i + t} ${h - i}H${i}V${h - i - t}`, c) + ln(`M${m + .5} ${i}V${i + 8}M${m + .5} ${h - i}V${h - i - 8}M${i} ${Math.round(h / 2) + .5}H${i + 8}M${w - i} ${Math.round(h / 2) + .5}H${w - i - 8}`, l); const a = Math.round(m - wide / 2), b = Math.round(m + wide / 2), g = base + .5; o += ln(`M${a} ${g}H${b}M${a - 4} ${g + 4}L${a + 4} ${g - 4}M${b - 4} ${g + 4}L${b + 4} ${g - 4}M${a + .5} ${g - 7}V${g + 7}M${b + .5} ${g - 7}V${g + 7}`, c); }
+      if (N === '3') o = ln(`M40 ${base - 10.5}H${w - 40}`, l); }
+    if (day) { const g = '#B08A45', f = '#D9C49A';
+      const notch = (i, r) => `M${i + r} ${i}H${w - i - r}A${r} ${r} 0 0 0 ${w - i} ${i + r}V${h - i - r}A${r} ${r} 0 0 0 ${w - i - r} ${h - i}H${i + r}A${r} ${r} 0 0 0 ${i} ${h - i - r}V${i + r}A${r} ${r} 0 0 0 ${i + r} ${i}Z`, dia = (x, y, s) => `<path d="M${x} ${y - s}L${x + s} ${y}L${x} ${y + s}L${x - s} ${y}Z" fill="${g}"/>`;
+      if (N === '1') { o = ln(notch(12.5, 13), g) + ln(notch(17.5, 12), f); o += `<rect x="${m - 16}" y="8" width="32" height="13" fill="#fff"/>` + dia(m, 15, 4) + dia(m - 11, 15, 2) + dia(m + 11, 15, 2); }
+      if (N === '2') { const v = document.querySelector('.onum').offsetTop + 19; o = ln(`M${m - 104} ${v}H${m - 34}M${m + 34} ${v}H${m + 104}`, g) + dia(m - 108, v, 3) + dia(m + 108, v, 3) + ln(`M${m - 90} ${v + 3.5}H${m - 34}M${m + 34} ${v + 3.5}H${m + 90}`, f); const b = h - 16; o += dia(m, b, 3.5) + ln(`M${m - 46} ${b}H${m - 12}M${m + 12} ${b}H${m + 46}`, g); }
+      if (N === '3') { const r = 98, t = 22.5, b = base - 8.5; const arch = (r, e) => `M${m - r} ${b}V${t + 98}A${r} ${r} 0 0 1 ${m + r} ${t + 98}V${b}`; o = ln(arch(r), g) + ln(arch(r - 5), f) + ln(`M${m - r - 14} ${b + .5}H${m + r + 14}`, g) + ln(`M${m - r - 8} ${b + 4.5}H${m + r + 8}`, f) + dia(m, t, 4); } }
+    svg.innerHTML = o; };
+  // the dimension line measures the gift: look at the drawn picture until its width settles
+  let job = 0; const measure = () => { const me = ++job, c = document.createElement('canvas'); c.width = 100; c.height = 70; const x = c.getContext('2d', { willReadFrequently: true }); let n = 0, last = -1;
+    const look = () => { if (me !== job || n++ > 240) return; if (n % 8 === 0) { const g = document.getElementById('ic'); x.clearRect(0, 0, 100, 70); try { x.drawImage(g, 0, 0, 100, 70); } catch (e) { return; } const p = x.getImageData(0, 0, 100, 70).data; let lo = 100, hi = -1; for (let i = 3; i < p.length; i += 4) if (p[i] > 40) { const q = (i >> 2) % 100; if (q < lo) lo = q; if (q > hi) hi = q; }
+      if (hi > lo) { const w = Math.round((hi - lo + 1) / 100 * g.clientWidth); if (Math.abs(w - last) < 6) { wide = Math.max(60, Math.min(w, card.clientWidth - 90)); draw(); return; } last = w; } } requestAnimationFrame(look); }; requestAnimationFrame(look); };
+  window.__orn = () => { pick(); draw(); }; pick();
+  new ResizeObserver(draw).observe(card); new MutationObserver(() => { requestAnimationFrame(draw); if (N === '2' && window.__look_name === 'model') measure(); }).observe(document.getElementById('ih'), { childList: true, characterData: true, subtree: true });
+})();
+</script><div class="toast" id="toast"></div>
 <div id="glow"></div>
 <canvas id="ff"></canvas>
 <canvas id="fx"></canvas>
@@ -4569,6 +4610,7 @@ else {
 // fireflies: a light 2D layer that runs at full frame rate on its own
 (() => { const cv = document.getElementById('ff'), x = cv.getContext('2d'); const cols = ['#FF4D6D', '#4DA3FF', '#4DFF88', '#FFE24D', '#FF8AD8'];
   const spr = cols.map(c => { const o = document.createElement('canvas'); o.width = o.height = 64; const g = o.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#ffffff'); r.addColorStop(0.12, c); r.addColorStop(0.4, c + '55'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return o; });
+  const soft = ['#C08A90', '#8199B0', '#8DAA95', '#C9AE72', '#B192AC'].map(c => { const o = document.createElement('canvas'); o.width = o.height = 64; const g = o.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, c); r.addColorStop(0.12, c + 'CC'); r.addColorStop(0.4, c + '40'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return o; });
   let W = 0, H = 0, d = 1; const fit = () => { d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; }; if (window.IntersectionObserver) new IntersectionObserver(e => { window.__off = !e[e.length - 1].isIntersecting; }).observe(document.getElementById('c')); fit(); addEventListener('resize', fit);
   const n = RM ? 0 : (innerWidth < 700 ? 22 : 34); const fl = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28, v: 18 + Math.random() * 30, turn: 0, c: i % cols.length, ph: Math.random() * 10, on: 0.6 + Math.random() * 0.9, off: 0.8 + Math.random() * 2.2, s: 0.8 + Math.random() * 0.6 }));
   const warmS = (() => { const o = document.createElement('canvas'); o.width = o.height = 64; const g = o.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,240,200,1)'); r.addColorStop(0.18, 'rgba(255,190,100,.8)'); r.addColorStop(0.5, 'rgba(255,150,60,.25)'); r.addColorStop(1, 'rgba(255,140,50,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return o; })();
@@ -4583,10 +4625,10 @@ else {
     slow = slow * 0.95 + (now - last > 25 && now - last < 500 ? 0.05 : 0); if (slow > 0.6 && d > 1) { d = Math.max(1, d - 0.25); cv.width = W * d; cv.height = H * d; slow = 0; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const t = now / 1000; const G = window.__glows; const hideG = document.getElementById('info').classList.contains('on') || document.getElementById('letter').classList.contains('on');
     if (G && !hideG) { for (const g of G) if (g.k === 'b' && window.__day) { const q = Math.max(1.6, g.s * 0.16); x.globalCompositeOperation = 'source-over'; x.globalAlpha = .75 + Math.sin(t * 2.2 + g.ph) * .25; x.fillStyle = '#E0A23C'; x.beginPath(); x.arc(g.x, g.y, q, 0, 7); x.fill(); } else if (g.k === 'b') { const tw = 0.7 + Math.sin(t * 2.2 + g.ph) * 0.2 + Math.sin(t * 5.3 + g.ph * 2) * 0.1; const sz = g.s * 1.5; x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.65 * tw; x.drawImage(warmS, g.x - sz, g.y - sz, sz * 2, sz * 2); } for (const g of G) if (g.k === 'f') flame(g, t); }
-    x.globalCompositeOperation = 'lighter';
-    if (!window.__day) for (const f of fl) { f.turn += (Math.random() - 0.5) * 6 * dt; f.turn *= 0.96; f.a += f.turn * dt * 3 + Math.sin(t * 0.7 + f.ph) * 0.6 * dt; const sp = f.v * (0.7 + 0.5 * Math.sin(t * 1.3 + f.ph)); f.x += Math.cos(f.a) * sp * dt; f.y += Math.sin(f.a) * sp * dt + Math.sin(t * 2 + f.ph) * 6 * dt;
+    x.globalCompositeOperation = window.__day ? 'source-over' : 'lighter';
+    if (window.__look_name !== 'daylight') for (const f of fl) { f.turn += (Math.random() - 0.5) * 6 * dt; f.turn *= 0.96; f.a += f.turn * dt * 3 + Math.sin(t * 0.7 + f.ph) * 0.6 * dt; const sp = f.v * (0.7 + 0.5 * Math.sin(t * 1.3 + f.ph)); f.x += Math.cos(f.a) * sp * dt; f.y += Math.sin(f.a) * sp * dt + Math.sin(t * 2 + f.ph) * 6 * dt;
       if (f.x < -30) f.x = W + 30; if (f.x > W + 30) f.x = -30; if (f.y < -30) f.y = H + 30; if (f.y > H + 30) f.y = -30;
-      const cyc = f.on + f.off, k = ((t + f.ph) % cyc); const b = k < f.on ? Math.sin(k / f.on * Math.PI) : 0; const al = 0.12 + b * 0.88; const sz = (14 + b * 12) * f.s; x.globalAlpha = al; x.drawImage(spr[f.c], f.x - sz, f.y - sz, sz * 2, sz * 2); }
+      const cyc = f.on + f.off, k = ((t + f.ph) % cyc); const b = k < f.on ? Math.sin(k / f.on * Math.PI) : 0; const al = 0.12 + b * 0.88; const sz = (14 + b * 12) * f.s; x.globalAlpha = window.__day ? al * 0.8 : al; x.drawImage((window.__day ? soft : spr)[f.c], f.x - sz, f.y - sz, sz * 2, sz * 2); }
     x.globalAlpha = 1; requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();
 
 // brass progress plate pinned to the cabinet's base (general version)
