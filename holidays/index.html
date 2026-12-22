@@ -179,11 +179,12 @@ body[class*=orn] .card .x{z-index:3}
   const snap = m => { const o = { m, c: m.color.clone() }; P.forEach(k => { if (k in m) o[k] = m[k]; }); return o; };
   const back = o => { P.forEach(k => { if (k in o) o.m[k] = o[k]; }); o.m.color.copy(o.c); o.m.needsUpdate = true; };
   const flat = (m, c) => { m.map = null; m.color.set(c); m.clearcoat = 0; m.roughness = .85; m.needsUpdate = true; };
-  // the door drawings, read as grey paper with ink
-  const paper = (d, i) => { const f = d.userData.mats[0], base = ['#EFEFED', '#E4E4E2'][i % 2], w = f.map.image.width, h = f.map.image.height, mk = im => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); return [c, x, x.getImageData(0, 0, w, h)]; };
-    const [cv, x, p] = mk(f.map.image), a = p.data, md = mk(f.metalnessMap.image)[2].data, b = [1, 3, 5].map(k => parseInt(base.slice(k, k + 2), 16)), ink = [31, 31, 30];
-    for (let j = 0; j < a.length; j += 4) { const m = Math.min(1, md[j + 2] / 200); for (let k = 0; k < 3; k++) a[j + k] = b[k] + (ink[k] - b[k]) * m; }
-    x.putImageData(p, 0, 0); const t = f.map.clone(); t.source = new f.map.source.constructor(cv); t.needsUpdate = true; return { t, base }; };
+  // the door drawings as grey paper with ink: blended straight from the gold mask, because reading pixels back
+  // from the graphics card cost 0.7 to 1 second at opening
+  const paper = (d, i) => { const f = d.userData.mats[0], base = ['#EFEFED', '#E4E4E2'][i % 2], im = f.metalnessMap.image, c = document.createElement('canvas'); c.width = f.map.image.width; c.height = f.map.image.height; const x = c.getContext('2d'), all = (op, col) => { x.globalCompositeOperation = op; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); };
+    x.drawImage(im, 0, 0, c.width, c.height); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .275; x.drawImage(im, 0, 0, c.width, c.height); x.globalAlpha = 1;
+    const v = parseInt(base.slice(1, 3), 16), w = parseInt(base.slice(5, 7), 16); all('multiply', `rgb(${v - 31},${v - 31},${w - 30})`); all('difference', base);
+    const t = f.map.clone(); t.source = new f.map.source.constructor(c); t.needsUpdate = true; return { t, base }; };
   const apply = () => { keep.forEach(back); soft.forEach(s => { s.o.material = window.__day ? s.day : s.night; }); S.wall.visible = !window.__day;
     if (window.__day) { S.o.color.set('#ffffff'); S.o.groundColor.set('#cfcdc8'); S.c.color.set('#fffaf2'); } else { S.o.color.set('#FFE6C8'); S.o.groundColor.set('#2A100C'); S.c.color.set('#FFE2BC'); }
     if (L === 'model') { flat(S.K, '#8F8F8C'); flat(S.ne, '#8F8F8C'); flat(S.se, '#949491'); S.Oe.color.set('#949491');
