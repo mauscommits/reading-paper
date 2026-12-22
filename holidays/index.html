@@ -481,5 +481,19 @@ else {
   const w8 = setInterval(() => { if (window.__ready) { clearInterval(w8); setTimeout(spot, 400); } }, 100); addEventListener('resize', () => setTimeout(spot, 150));
   const wi = setInterval(() => { const w = document.querySelector('.whisper'); if (w) { clearInterval(wi); if (!read) w.textContent = N ? (N.from ? 'a note from ' + N.from + ' is in the mail ✦' : 'a note for you is in the mail ✦') : 'there’s a note for you in the mail ✦'; } }, 50);
 })();
+// ---- tells the page around the cabinet what was used, so it can be counted. Never the text of a note or a name.
+(() => {
+  if (parent === window) return;
+  const g = id => document.getElementById(id), slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  const say = id => { try { parent.postMessage({ track: 'cabinet-' + id }, '*'); } catch (e) {} };
+  const when = (el, fn) => { if (!el) return; let was = el.classList.contains('on'); new MutationObserver(() => { const on = el.classList.contains('on'); if (on && !was) fn(); was = on; }).observe(el, { attributes: true, attributeFilter: ['class'] }); };
+  const w = setInterval(() => { if (window.__ready) { clearInterval(w); say(window.NOTE ? 'opened-from-a-note' : 'opened'); } }, 200);
+  when(g('info'), () => { say('gift'); say('gift-' + slug(g('ih').textContent)); });
+  when(g('letter'), () => say('mail-read'));
+  when(document.querySelector('.wr'), () => say('note-started'));
+  g('wf').addEventListener('submit', () => { if (!g('wd').hidden) say('note-folded'); });
+  g('cp').addEventListener('click', () => say('note-link-copied'));
+  const bar = document.querySelector('.lkbar'); if (bar) bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) say('view-' + slug(b.textContent)); });
+})();
 </script>
 </body></html>
