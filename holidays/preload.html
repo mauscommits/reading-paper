@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Loading the cabinet early</title><meta name="robots" content="noindex"></head><body><script>
+// Opened invisibly by the portfolio when the Cabinet card opens. It only downloads what the cabinet needs first,
+// so the browser already has it when the cabinet itself is opened. It draws nothing.
+const files = ["scene.js?v=f88791b5", "../advent-assets/models/bell.glb?v=5", "../advent-assets/models/envelope.glb?v=5", "../advent-assets/models/lebkuchen.glb?v=5", "../advent-assets/models/nutcracker.glb?v=5", "../advent-assets/models/omamori.glb?v=5", "../advent-assets/models/pomander.glb?v=5", "../advent-assets/models/professor.glb?v=5", "../advent-assets/models/redthread.glb?v=5", "../advent-assets/models/sorcova.glb?v=5", "../advent-assets/pudding.glb?v=2"];
+Promise.all(files.map(f => fetch(f, { priority: 'low' }).then(r => r.arrayBuffer()).catch(() => 0))).then(() => { window.done = true; });
+const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@1&family=Inter:opsz,wght@14..32,300..600&family=IM+Fell+English:ital@1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap'; css.onload = () => ["700 64px 'EB Garamond'", "italic 600 32px 'EB Garamond'", "italic 500 40px 'EB Garamond'", "italic 400 64px 'IM Fell English'", "600 40px Caveat", "700 40px Caveat", "500 40px Inter", "italic 400 40px 'Instrument Serif'"].forEach(f => document.fonts.load(f).catch(() => 0));
+document.head.append(css);
+</script></body></html>
