@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Happy Winter Holidays! ✦</title>
-<link rel="preload" href="scene.js?v=f88791b5" as="script">
+<link rel="preload" href="scene.js?v=081d7552" as="script">
 <meta name="description" content="A cabinet of good wishes & small guardians from around the world, to carry into the new year.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Happy Winter Holidays! ✦">
@@ -146,7 +146,7 @@ body.lk .lp .fr,body.lk .wr #nf{font:700 20px/1.3 'Inter Display',Inter,sans-ser
 body.lk .wr .fold b{font:700 26px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.02em}body.lk .wr .fold span{font:700 15px/1.3 'Inter Display',Inter,sans-serif}
 /* phones: a tighter title, so the cabinet gets the height */
 @media(max-width:600px){body.lk header{padding-top:16px;padding-bottom:4px}body.lk h1{font-size:28px!important}body.lk .sub{font-size:14px!important;line-height:1.4!important;margin-top:4px;text-wrap:balance}body.lk .sub br{display:none}}
-@media(max-width:600px){.lkmask{left:8px;right:8px}}
+@media(max-width:600px){.lkmask{left:20px;right:20px}}
 @media(max-height:480px){body.lk header{padding-top:8px;padding-bottom:2px}body.lk h1{font-size:22px!important}body.lk .sub{font-size:13px!important;line-height:1.4!important;margin-top:2px}body.lk .sub br{display:none}}
 /* the switch */
 body.lk-views{overflow:hidden}body.lk-views canvas#c{height:calc(100dvh - 52px)!important}
@@ -262,7 +262,7 @@ body[class*=orn] .card .x{z-index:3}
 <canvas id="fx"></canvas>
 <script>window.ADVENT_GENERAL = true; window.ADVENT_ASSET = '../advent-assets/';
 // a note travels in the address after the #, so it never reaches a server
-window.NOTE = (() => { const m = location.hash.match(/note=([\w-]+)/); if (!m) return null; try { const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); const t = (v, n) => String(v || '').slice(0, n); return a[0] && a[1] ? { to: t(a[0], 18), body: t(a[1], 300), from: t(a[2], 24) } : null; } catch (e) { return null; } })();</script><script src="scene.js?v=f88791b5"></script>
+window.NOTE = (() => { const m = location.hash.match(/note=([\w-]+)/); if (!m) return null; try { const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); const t = (v, n) => String(v || '').slice(0, n); return a[0] && a[1] ? { to: t(a[0], 18), body: t(a[1], 300), from: t(a[2], 24) } : null; } catch (e) { return null; } })();</script><script src="scene.js?v=081d7552"></script>
 <script>
 const Q = new URLSearchParams(location.search); const SIDE = Q.get('layout') === 'side' && innerWidth >= 900; if (SIDE) document.body.classList.add('side'); const PF = true; if (PF && !SIDE) document.body.classList.add('pf'); const wood = ['pine', 'honey'].includes(Q.get('wood')) ? Q.get('wood') : 'walnut'; const PEEK = Q.has('peek');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -377,7 +377,7 @@ else {
   window.FX = confetti; window.SHOW = show;
   // phones and upright tablets, in the portfolio views: pick the arrangement whose doors come out biggest on this screen
   const small = !!window.__look_name && (Math.min(innerWidth, innerHeight) < 520 || innerWidth < innerHeight * 0.9), phone = small && Math.min(innerWidth, innerHeight) < 520;
-  const best = () => { const rows = { 4: 12.5, 5: 10.8, 6: 9, 7: 8, 8: 8, 9: 7, 10: 6, 11: 6, 12: 6 }, tall = $('c').clientHeight || innerHeight, room = tall - document.querySelector('header').getBoundingClientRect().bottom - (phone ? 28 : 46) - 44; let n = 5, top = 0; for (const k in rows) { const s = Math.min(innerWidth / (k * 1.05 + 1.75), room / (rows[k] * 0.95 + 1.85)); if (s > top * 1.02) { top = s; n = +k; } } return n; };
+  const best = () => { const rows = { 4: 12.5, 5: 10.8, 6: 9, 7: 8, 8: 8, 9: 7, 10: 6, 11: 6, 12: 6 }, tall = $('c').clientHeight || innerHeight, room = tall - document.querySelector('header').getBoundingClientRect().bottom - (phone ? 28 : 46) - 44; let n = 5, top = 0; for (const k in rows) { const s = Math.min((innerWidth - (innerWidth < 600 ? 40 : 80)) / (k * 1.05 + 1.44), room / (rows[k] * 0.95 + 1.85)); if (s > top * 1.02) { top = s; n = +k; } } return n; };
   const cols = small ? best() : innerWidth < innerHeight * 0.9 ? (innerWidth < 520 ? 5 : 4) : 8;
   (document.fonts ? Promise.all([new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 150); }), document.fonts.load("700 64px 'EB Garamond'", '0123456789'), document.fonts.load("italic 600 32px 'EB Garamond'", 'happy birthday holidays'), document.fonts.load("italic 500 40px 'EB Garamond'"), document.fonts.load("italic 400 64px 'IM Fell English'"), document.fonts.ready]).catch(() => {}) : Promise.resolve()).then(() => {
     if (GEN && cols < 8) { const keep = fillers.filter(f => f.asDoor || f.mailbox); for (const f of keep) fillers.splice(fillers.indexOf(f), 1); fillers.unshift(...keep); }
@@ -414,7 +414,9 @@ else {
 (() => { if (!GEN) return; const el = document.createElement('div'); el.className = 'plate'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el);
   const place = () => { const sc = window.SC; if (!sc || !sc.anchor) return; const a = sc.anchor(); const n = opened.filter(d => d >= 1 && d <= 25).length;
     el.textContent = n === 25 ? 'all 25 opened ✦' : n + ' of 25 opened'; el.style.left = a.x + 'px'; el.style.top = a.y + 'px'; el.classList.add('on'); };
-  window.__plate = place; addEventListener('resize', () => setTimeout(place, 60));
+  window.__plate = place; addEventListener('resize', () => { requestAnimationFrame(place); setTimeout(place, 60); }); // same frame as the cabinet, so it never trails behind
+  // some browsers keep only the part of the cabinet that was on screen when it was drawn: draw it again as more of it scrolls into view
+  if (window.IntersectionObserver) { let q = 0; const again = () => window.SC && SC.redraw && SC.redraw(); new IntersectionObserver(() => { again(); clearTimeout(q); q = setTimeout(again, 250); }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(document.getElementById('c')); }
  })();
 
 // keyboard: invisible buttons laid over every door and object, in reading order
